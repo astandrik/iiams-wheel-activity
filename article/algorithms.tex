@@ -1,0 +1,120 @@
+\page{One date for every part of a control record}\label{sec:algorithm}
+Keep $x_i$ fixed and let each $y_j$ vary in its own closed interval $[a_j,b_j]$ inside $[0,H]$. The intervals are independent. The date is common to all mass from that control. Assume all denominators stay positive. Unless otherwise specified the grid and interval endpoints are integral. This section uses the same marks at every cut, $r_i^c=r_i$. A single-window calculation has that property automatically.
+
+\begin{theorem}[One interior control]\label{thm:one}
+For any number of nested windows, every feasible choice of dates and table can be replaced by one with all marked gains weakly larger and all unmarked gains weakly smaller, with at most one control date strictly inside its own interval. For a common target $q$, feasibility can be tested by considering, for that one date, just its endpoints and the unmarked treated dates inside its interval.
+\end{theorem}
+\begin{proof}
+For the original dates use the ordered table of Lemma~\ref{lem:order}. At most one column crosses the cut between the two treated label blocks. Holding the edges fixed, a marked-only control can move to its lower endpoint and an unmarked-only control to its upper endpoint. Every window improves weakly in both components. These movements need not preserve the previous ordering of dates.
+
+For the remaining column $j$ define
+\[
+ f(z)=\sum_i \pi_{ij}(r_i-q)(x_i-z)_+.
+\]
+Its contribution at cut $c$ is $f(\max(c,y_j))$. Between consecutive candidates stated in the theorem, $f$ is convex. Negative terms are affine and positive terms are convex there. From the current date one can move to one endpoint of this segment along a direction of nondecrease. Truncating by $c$ traverses at most part of the same monotone path, possibly none of it. This second step preserves each signed inequality, though not necessarily both components separately.
+\end{proof}
+
+\topic{Why even one date can matter}
+At half, take one control in $[0,4]$ and five equal rows. Two marked rows end at 4 and three unmarked rows end at $2,2,5$. At dates $0,1,2,3,4$ the signed sums in row units are $-1,0,1,0,-1$. Both endpoints fail. A date chosen separately for each edge would change the feasible set.
+
+\subpage{An assignment problem and its limits}\label{sec:assignment}
+Assume the $n$ controls have equal weights. For each rank $s$ in the ordered list of controls, let $w_{is}$ be the overlap of the $i$th ordered treated segment with $[(s-1)/n,s/n]$. For a single cut form
+\begin{equation}\label{eq:cost}
+ B_{js}=\max_{a_j\le z\le b_j}\ \sum_i w_{is}(r_i-q)g_c(x_i,z).
+\end{equation}
+All pure ranks use their favorable endpoint. At a mixed rank it suffices to test the candidates from Theorem~\ref{thm:one}. In the real-date version use all exact knots.
+
+\begin{proposition}\label{prop:matching}
+The maximum of $F_c^q$ is the maximum weight of a perfect assignment of controls to ranks under~\eqref{eq:cost}.
+\end{proposition}
+\begin{proof}
+Sort any feasible dates and use the ordered coupling. Scoring each rank at its best date can only increase the value. Conversely assign each matched control its maximizing date and use the overlaps of the assigned rank. Even if the dates are now unsorted the resulting table is legal because column masses agree and all edges are available.
+\end{proof}
+
+This is an ordinary polynomial assignment after the score construction~\cite{kuhn}. With uniform weights and integral days, an optimal ratio has a witness with denominator at most $H\operatorname{lcm}(m,n)$ after clearing the mass denominators. Indeed sorting an optimal table cannot decrease its ratio. Distinct fractions with denominator at most $D$ differ by at least $1/D^2$. Initialize with a feasible witness at zero. Bisecting on $q$ to a shorter interval and retaining the last feasible witness recovers the exact upper ratio. The computation uses $O(1+\log D)$ assignments.
+
+The representation of one observation by one position is essential. Xu and Berger~\cite[Theorem 5.5]{xu} optimize representatives on ordered quantile blocks for a Wasserstein distance. Here signs change with a row label, and each admissible interval belongs to a specific column. Entrywise interval matrices~\cite{cerny} vary a different object. In the present problem all costs down a column depend on the same unknown parameter.
+
+\topic{Unequal control masses}
+Lemma~\ref{lem:order} still works for given dates. But a permutation of unequal control masses changes the rank boundaries. Proposition~\ref{prop:matching} cannot simply be reused by splitting one weighted record into independently dated replicas. An explicit obstruction is in \sect{sec:weighted}.
+
+\subpage{A tractable class with many windows}\label{sec:fpt}
+Say that a list of controls is ordered if their masses are equal and both sequences of interval endpoints are nondecreasing. In one such list, if $j<k$ but $y_j>y_k$, the dates can be swapped without violating either interval. Swap the two corresponding columns as well, preserving the scores. This recovers a fixed order. With just one list, use Theorem~\ref{thm:one} and test a single mixed rank for all cuts.
+
+\begin{theorem}[A bounded number of ordered lists]\label{thm:lists}
+For fixed marks and a common rational threshold $q\in(0,1)$, simultaneous weak or strict feasibility is fixed-parameter tractable in the number $w$ of ordered lists covering the controls disjointly. This holds for rational data with real dates and for the integer grid with integral dates. The number of cuts is part of the input.
+\end{theorem}
+\begin{proof}
+Uncross dates in each list, then sort globally, resolving ties in list order. In the overlap coupling, reserve the possible mixed column $j$, or any column if all are pure. In each remaining list $a$ the columns assigned to marked rows form a prefix of length $k_a$. Move pure columns to their preferred endpoints. Enumerate $j$ and a candidate date $z$ for it as in Theorem~\ref{thm:one}. This includes all pure possibilities.
+
+Let $\alpha=\sum_i\mu_i r_i$ and write $v_a$ for one column's mass in list $a$. The marked mass of the reserved column is
+\[
+ \lambda=\alpha-\sum_a v_a k_a,\qquad 0\le\lambda\le\nu_j .
+\]
+For layer $t$, let $A_a(t),B_a(t)$ count the lower and upper ends below $t$ in list $a$ after removing $j$. The two label groups have the following masses assigned to low controls:
+\begin{align*}
+ L^+_t&=\sum_a v_a\min(k_a,A_a(t))+\lambda\ind_{\{z<t\}},\\
+ L^-_t&=\sum_a v_a(B_a(t)-k_a)_++(\nu_j-\lambda)\ind_{\{z<t\}}.
+\end{align*}
+Inside the marked group match decreasing $x$ to increasing $y$. Inside the other group use increasing orders. At every layer these tables attain
+\[
+ u_t=\min(m_t,L^+_t),\qquad v_t=(n_t+L^-_t-(1-\alpha))_+.
+\]
+Recoupling improves both layer bounds weakly over the endpoint witness. The two allocations use the same $z$. Conversely, each vector with $0\le k_a\le\text{remaining list size}$ and $0\le\lambda\le\nu_j$ gives a legal table. No additional ordering across lists is required.
+
+\clearpage
+For fixed $j,z$, each $u_t$ is concave piecewise linear in the $k_a$ and each $v_t$ convex piecewise linear. A minimum in a positive term can be represented by an auxiliary real variable bounded above by both arguments. A maximum in a negative term uses lower bounds instead. The directions are consistent at all levels. Any slack only worsens the signed score, and all equalities can be attained simultaneously.
+
+After fixing $j,z$, form the cells using all $x_i$, window starts, remaining endpoints and $z$. The number of resulting cells is polynomial even for binary-encoded horizons. Sum their contributions with their lengths and impose the threshold in each window. Let $D_m,D_t,D_q$ separately clear denominators of masses, dates and the threshold. Exact scores at integer prefixes are multiples of $1/(D_mD_tD_q)$, with polynomial encoding length. For strict inequalities require at least one such unit. The only integer variables are the $w$ prefix lengths, bounded by their list sizes. Fixed-integer-dimension mixed linear programming~\cite{lenstra,bredereck} gives the claim after polynomially many choices of $j,z$.
+\end{proof}
+
+\topic{Computing the number of lists}
+Group controls by mass, and within each group sort by lower end and then upper end. Assign each position the length of a longest strictly decreasing subsequence of upper ends that terminates there. Positions of equal length form a list, and every strictly decreasing subsequence requires distinct lists. Thus the sum of these maximum lengths over mass classes is the minimum possible number of lists. Common upper endpoints give one list per mass class. Intervals strictly nested by containment can require one list per observation.
+
+\topic{A small warning about relaxation}
+At cuts 0 and 36, take one marked row at 69, four unmarked rows at 45, two controls with intervals $[12,37]$ and $[0,43]$, and three fixed at 26. Margins are uniform. Pair the marked row to the first, second or a fixed control and choose favorable endpoints. The possible maximal signed pairs in row units are $(-2,4)$, $(4,-2)$ and $(-5,5)$. Every assignment is dominated by one of these. The midpoint $(1,1)$ of the first two would pass both tests, but no admissible choice passes both. A mixture of entire end-date vectors permits one animal to have two end dates. Fractional pairing with a single date per animal does not.
+
+\input{lineage}
+\input{goals}
+\subpage{Hardness with just two cuts}\label{sec:hard}
+\begin{theorem}[Strict containment]\label{thm:hard}
+For every fixed rational $0<q<1$, deciding whether $G_c\ge q$ at two nested windows simultaneously is NP-complete. The result holds for the strict test as well, even with equal uniform arms, fixed marks, strictly positive gains on every edge, and control intervals forming a single strict chain under containment. Integer input suffices whether controls can take real dates or only integer dates.
+\end{theorem}
+\begin{proof}
+Under the standing fixed-mark assumptions, guess one endpoint or candidate date per column as in Theorem~\ref{thm:one}. Sort the chosen dates again. The overlap table is rational and its entries have polynomial bit length. This certifies membership in NP. Uniform positivity can be checked by pairing increasing treated dates to increasing control upper endpoints, which minimizes total gain by the rectangle exchange. For equal uniform arms, sorting first and then pushing each column to its favorable endpoint gives a permutation. We never assume integrality after adding threshold constraints.
+
+Write $p=1-q$. Given $l$ positive integers of sum $S$ for \textsf{PARTITION}~\cite{karp}, multiply each by $2l$ and pad with $l$ zeros, obtaining $2l$ values $t_i$ of sum $2lS$. An $l$-element choice summing to $lS$ is equivalent to a partition. Write $T=\max_i t_i$. Set
+\[
+ g=\lceil2/q\rceil,\quad h=2S+2,\quad L=2q/p,\quad B=q(gh-2S)/p,
+ \quad c=B+LT+1.
+\]
+Use starts $0,c$. There are $2l$ item intervals $[c-B-Lt_i,c+t_i]$ and $gl$ dummy intervals $[c-h-1,c-h]$. The treated group contains $l$ marked rows at $X$ and $(g+1)l$ unmarked rows at $Y$, where
+\[
+      Y=c+T+1,\qquad X=c+q\big((1+g)(Y-c)-S\big)/p.
+\]
+Take the common cap at least as large as every date. Since $qg\ge2$ and $T\ge2S$, $X>Y>\max b_j$. Also $B>h+1$, so the dummies lie strictly inside all item intervals.
+
+Suppose the marked partners include $k$ dummies and items of sum $s$. In units of one row, at the favorable endpoints the two signed margins, using $F^q$, are
+\begin{equation}\label{eq:reduction}
+ D_c=q(lS-s),\qquad D_0=q(s-lS)-\gamma k,\qquad
+ \gamma=(qg-1)h-2qS-p>0 .
+\end{equation}
+The late score uses the unselected excess $2lS-s$. To obtain the early score add $p[(l-k)B+Ls+k(h+1)]-q(gl-k)h$ to the late score. Thus both are nonnegative exactly if $k=0$ and $s=lS$.
+
+\clearpage
+To separate the strict test too, raise all marked dates by $\eta/(pl)$, with $\eta=\min(q,\gamma)/4$. Choose the cap after this increase. Both yes scores are $\eta$. If $s\ne lS$ the original deficit is at least $q$ by integrality. For $s=lS$ and $k>0$ it is at least $\gamma$. Hence a no selection has a score at most $-3\eta$. Let $N=(g+2)l$. Order the intervals from outer to inner, resolving ties arbitrarily. At position $j=1,\ldots,N$ raise the lower endpoint and lower the upper endpoint by $j\tau/(N+1)$, with
+\[
+                0<\tau<\min(1/4,\eta/(4N)).
+\]
+This makes all containments strict while retaining positive lengths. Every selected score changes by at most $N\tau$ by the unit Lipschitz bound in the control date. The decision gap remains. Choosing $\tau=\eta/(8N)$, of polynomial bit length, and clearing all denominators preserves signs and all strict containments. The input length stays polynomial since $g$ is constant for fixed $q$ and even a product of the resulting denominators has polynomial bit length. This establishes both statements.
+\end{proof}
+
+\topic{What the reduction adds}
+Two-scenario item selection and biobjective assignment already have hardness results~\cite{kasperski,ehrgott}. The opposing-sum construction is a classical one. The restriction proved here is that the two costs arise from the same positive-day formula with a common cap, one moving start and one end date per column. Free fractional matching is permitted. The reduction from \textsf{PARTITION} does not establish strong NP-hardness.
+
+\topic{An integer instance family for the half threshold}
+For the exact arithmetic checks we also use a shorter construction. Keep the $2l$ padded values and set $B=2S+4$, $h=S+1$, $c=B+2T$, $Y=c+T+1$ and $X=Y+4(Y-c)-S$. Give the item intervals endpoints $c-B-2t_i$ and $c+t_i$. Use $4l$ dummies in $[c-h-1,c-h]$, $l$ marked rows at $X$ and $5l$ unmarked rows at $Y$. In row units with signs $\pm1$,
+\[
+                     F_0=s-lS-k,\qquad F_c=lS-s.
+\]
+For the strict test multiply all times by $l+1$ and then add one day to each marked date, extending the cap if needed. The new score $(l+1)F+l$ is positive exactly when $F\ge0$. These identities are among the formal checks listed in \sect{sec:checks}.

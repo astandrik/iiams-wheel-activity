@@ -1,0 +1,9 @@
+case,cut,contribution_of_reserved_rows,contribution_of_remaining_rows
+R free,700,32142,4581
+R free,816,9864,3138
+E free,700,24261,3358
+E free,816,7380,2632
+R fixed,700,32105,3171
+R fixed,816,10677,2325
+E fixed,700,22460,2439
+E fixed,816,8411,1601

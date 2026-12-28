@@ -1,0 +1,23 @@
+\subpage{Why the middle case is different}\label{sec:27}
+At $q=3/5$ take $n=10$ and use the counts from \sect{sec:alln} on either side of the excluded interval. Inside the interval try the same rounding rule. The early improvement factor $\beta$ stays positive in all three examples. What changes sign is the protection against the upper endpoint.
+\begin{center}
+\captionof{table}{Row counts and capacity. Only the two outside cases meet the strict requirement $\gamma=p(h-\rho)-1>0$.}\label{tab:27}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$m$ & $h$ & $k$ & $e$ & $A$ & $\rho$ & $\beta$ & $\gamma$ & $c$\\
+\midrule
+26 & 2.6 & 1 & 1 & 23 & 0   & 0.04 & 0.04 & 576\\
+27 & 2.7 & 1 & 2 & 23 & 0.3 & 0.40 &$-0.04$& 58.5\\
+28 & 2.8 & 1 & 2 & 24 & 0.2 & 0.40 & 0.04 & 61\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For 26 and 28 rows use $(w,\epsilon)=(115/256,23/6656)$ and $(50/201,25/13668)$, respectively. These give $\lambda=64,67$ and satisfy the inequalities in \sect{sec:alln}. Both witnesses have strict margins and no competing witness can use an endpoint.
+
+\topic{An exchange of one fifth of a row}
+For 27 rows the formula for $\lambda$ is inapplicable. Use the same four classes and dates with $w=1/2$ and $\epsilon=1/260$, so $d=16-\epsilon/q$. Put B and 1.7 units of E at 1. All other dates are $c$. One high column has D and 1.7 of S. Another has 0.3 of E and 2.4 of S. Seven have only S. The two margins equal $\epsilon$.
+
+Raise the D column to $c+w$. Its late margin change is $[q-1.7p]w=-1/25$. That move alone fails. At these same new dates exchange 0.2 of S in this column for 0.2 of E in the other mixed high column. The late change from the original table is now $[q-1.5p]w=0$. The early margin has increased by $2.5qw=3/4$. Both tests pass strictly with an endpoint.
+
+This one calculation explains the role of spare short mass. The reason \emph{no other instance} with 27 rows can force all dates inside is the necessity of~\eqref{eq:counts}, which did not assume the four-class construction.

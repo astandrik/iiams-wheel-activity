@@ -1,0 +1,169 @@
+\appendix
+\page{Reconstructing the male panel}\label{sec:source}
+The source ledger identifies the journal version of Iiams et al.~\cite{iiams} and the four files downloaded from Figshare version 1~\cite{figshare}. We verify each source digest before extracting the panel. The public survival analysis describes 35 exclusions from an original 528 animals, including five male TR8 and nine male AL positions. The registry itself has 516 IDs across all arms and sexes. The 77 TR8 and 104 AL male IDs all share the recorded date of birth, 30 March 2021. Day differences reproduce the registry field \texttt{LifespanDays}.
+
+\topic{End-date assumptions}
+The extended analysis uses a conditional reconstruction, since no definitive keyed exclusion list has been assumed. Treat each male survival trace as an empirical staircase representing a submultiset of the arm's registry dates. The respective displayed sizes are 73 and 99. The model can fail if an unknown censoring process changes the empirical step weights. It has no role in the recorded-date convention.
+
+For each vertical drop let $v_i$ be cumulative drop and $V$ total drop. The cumulative event rank is the nearest integer to $nv_i/V$ with residual at most 0.05 of an observation. Consecutive ranks determine multiplicities. For horizontal coordinates $z_i$ seek a single slope $a>0$, intercept $b$ and increasing integer dates $t_i$ satisfying
+\[
+                  |a z_i+b-t_i|\le\varepsilon .
+\]
+Enumerate the possible first and last dates. If $N$ dates are available and $n$ plotted, only $N-n+1$ at each extreme can be the first or last. Interpolate between these two anchors. Since each anchor has error at most $\varepsilon$, the resulting interpolant misses any interior $t_i$ by at most $2\varepsilon$. Below $\varepsilon=1/4$ the interior integer is unique if it exists.
+
+For every candidate check all multiplicities and intersect the slope intervals
+\[
+  \frac{t_j-t_i-2\varepsilon}{z_j-z_i}\le a\le
+  \frac{t_j-t_i+2\varepsilon}{z_j-z_i}\quad(i<j).
+\]
+At such a slope the allowable intercept intervals intersect pairwise, hence jointly. This gives an exact rational test and a witness.
+
+\subpage{Audit of end dates and measured positions}
+The pinned publisher PDF gives two renderings of the male curves. We extract the step coordinates independently from streams 8139 and 4975, using panel order and horizontal--vertical structure. For both $\varepsilon=0.20$ and $0.249$ day the two renderings give the same unique age multisets under this model. All occurrences of an omitted age within its arm are omitted. Thus the usual ambiguity between two animals sharing a date does not arise for these male exclusions.
+
+\begin{center}
+\captionof{table}{Named positions allowed to extend under the curve model. Parentheses give registry ages in days. These are conditional exclusions, without an inferred cause of exit.}\label{tab:excluded}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Arm & Mouse ID and registry age\\
+\midrule
+TR8 & 317 (715), 327 (199), 401 (397), 485 (104)\\
+AL  & 270 (183), 289 (79), 403 (512), 410 (183), 469 (483)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The nine named records in Table~\ref{tab:excluded} are permitted to extend for sensitivity analysis only. The alternative with a minimum one-day extension for each flagged name is checked separately. Registry dates later than the study cap retain their capped value. Unlinked positions are retained even if their underlying absence has another explanation. These five missing keys differ from the nine named positions.
+
+\topic{What a score represents}
+The public R Markdown, sections 5.1--5.5, describes daily and three-week aggregation, a nearest-date merge and rescaling. The code calls \texttt{add\_data\_to\_master} without a definition we could locate. The five-column export shown on lines 1680--1681 omits \texttt{wheel\_average}, present in the 21-column CSV. Our replay starts at the released values. A listed date is a grid label. The public files cannot verify that each value was measured only on its own 21 days. We use only the wheel-score field, with the span check described in \sect{sec:calendar}. In particular, no backward reconstruction from a later frailty assessment enters our mark. The data identify a sequence of available scores. Continuous motor trajectories are unavailable.
+
+Observed TR8 returners in the first window are m297, m397, m415 and m417. The second set is m285, m325, m351, m381 and m467. The two strict returners at 700 are m415 and m417. At 816 only m381 meets the strict rule. Restoring the 22 short-span readings adds one complete AL history at 700 and one TR8 history at 816. Neither set of observed returns changes under either rule.
+
+\page{Why the empirical upper bounds are sharp}\label{sec:application}
+For a fixed candidate set of additional returns in a window, raise the treated dates on marked rows to their upper limits and lower dates on unmarked ones to their minimum. For a fixed table this can only raise $U_c$ or lower $V_c$. At a blank TR8 position, date and mark must be jointly attainable. In this panel each of the four flagged names and the single gap position has no usable score in either five. Each can attain either mark once a full block is available. Every other TR8 row with positive days has a complete five. Thus the extreme choices are legal. If a proposed positive mark cannot have positive days, it contributes nothing and may be dropped.
+
+\topic{Why moving controls upward works here}
+Increasing a control date can reduce marked as well as unmarked gains. The following count resolves this trade-off in this dataset. Even with all controls at their upper dates, 17 have zero days at start 700 and 49 at start 816. Their capacities are $17\cdot13=221$ and $49\cdot13=637$. The largest possible treated marked masses with completed scores are $9\cdot18=162$ and $10\cdot18=180$. Thus at each layer the low-control mass covers all positive marked rows. Equation~\eqref{eq:bounds} gives their entire marked total. Raising controls can then only decrease the minimum unmarked total. This argument also applies to the reclassification results up to the first crossings, for which the same capacity inequalities hold.
+
+\topic{A check with no numerical optimizer}
+For given marks $M$ and a cut $c$, all with these endpoint choices, the scaled quantities are
+\begin{align*}
+ 1404 U_c^*&=18\sum_{i\in M}(x_i-c)_+,\\
+ 1404 V_{c*}&=\sum_{t=c+1}^{862}
+ \left(18\,\#\{i\notin M:x_i\ge t\}
+           -13\,\#\{j:y_j\ge t\}\right)_+ .
+\end{align*}
+In the case of documented returns and extended dates, at 700 these are 8,424 and 16,475. At 816 they are 3,834 and 6,178. For recorded dates the respective unmarked totals are 26,852 and 9,168. These shortcuts use the nonbinding zero-day capacity and independent score completions specific to this panel. The two zero-day counts above concern all controls at their \emph{largest} dates. Smaller control dates only increase the available zero-day mass.
+
+\subpage{Shared witnesses and sensitivity boundaries}\label{sec:proofdata}
+The single-window upper bounds in Table~\ref{tab:sharp} are attested by eight common tables in \texttt{results/faces.json}. With completion, choose the largest allowed dates on the five ambiguous TR8 rows and supply the necessary returns only where the resulting days are positive. Without completion, keep these unmarked rows at their earliest dates. Use the largest control dates. Apply Table~\ref{tab:rect} to both sets of marks, then \eqref{eq:prefix}. Direct summation over the resulting edges reproduces both coordinates. Any hypothetical filled sequence used twice for a split row must be the same.
+
+\topic{Date budgets}
+At most five positions can contribute new positive days with a completed mark. Enumerate all subsets within budget. A completed row with zero gain can be made unmarked and lowered without worsening the objective. The remaining candidate rows can take their upper dates and the displayed marks. For each subset the two count formulas give the best signed score at a single cut. The existence test is monotone in $\Delta$ because every previously feasible choice remains feasible.
+
+For each individual cutoff the program checks both the first successful delay and its predecessor, or failure with all dates released up to the cap. With at most two additional marked positions the best margins even at that cap are $-2097$ and $-688$ in the two windows. A joint threshold must be at least the larger of the separate thresholds. We test that value with common dates and one table, counting different additional positions over the union of the two windows. A witness proves equality. A failed attempt would not by itself prove a larger joint threshold. The file \texttt{results/common.json} contains all 36 successes, including variants for strict signs and the one-day lower bound.
+
+\topic{Perturbed scores}
+For a fixed radius every row permitted by~\eqref{eq:perturb} can be marked in its own five. Since the blocks are disjoint, these choices coexist. At the recorded-date boundary, the first-window maximum of $F_{700}$ is $17802-18165=-363$ in scaled units. The next case allows m335 to enter and gives $19116-17607=1509$. Under extensions the binding score at 816 is $4896-5116=-220$, then $5724-4288=1436$ with m367. The respective conflicts between the third and fourth values are $0.041309326$ and $0.025919204$. Each requires a strict gap after perturbation. The limiting radius is half that difference. At every larger radius the next open interval's mark set is feasible by monotonicity and a sufficiently small increase above the boundary. Common assignments for that set are supplied in \texttt{results/perturb.json}.
+
+\subpage{If the baseline denominator must also be preserved}\label{sec:fixed}
+A sensitivity question suggested by an independent computation is stricter than the one in \sect{sec:radius}. There we choose a common pairing for the perturbed question. Holding that pairing fixed, changing a mark never changes $P$. But a new maximizing pairing can have a different $P$ from the original maximizer.
+
+Now additionally hold the two scaled denominators at their documented optimal values, $(35276,13002)$ under recorded dates and $(24899,10012)$ under extensions. Table~\ref{tab:eps} gives both versions. The fixed-denominator witnesses also attain both unperturbed share maxima. In all four cases opening the inequality is necessary even for weak half-feasibility.
+\begin{center}
+\captionof{table}{Half-feasibility requires $\epsilon$ strictly greater than the entry. The negative margin is an upper bound on scaled $F$ at the boundary in the indicated window. The right columns give a common witness immediately to its right.}\label{tab:eps}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Dates & Constraint & Boundary & Failing margin & Witness $(F_{700},F_{816})$\\
+\midrule
+R & Free & 0.020654663 & $-363$ at 700 & $(1509,1758)$\\
+E & Free & 0.012959602 & $-220$ at 816 & $(2153,1436)$\\
+R & Fixed $P$ & 0.021449690 & $-730$ at 700 & $(3336,1728)$\\
+E & Fixed $P$ & 0.018451535 & $-567$ at 700 & $(2699,1842)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For E at the fixed boundary, $F=P-2V\le24899-2(12733)=-567$. For R, the required $P$ at 700 is the lower bound on $Z$. Hence every effective date is at its favorable extreme and no loss is allowed. With $X_i=\max(x_i,700)$ and $Y_j=\max(y_j,700)$ every used edge has $Y_j\le X_i$. Process controls in order of decreasing $Y_j$, preferring eligible unmarked rows. This maximizes marked gain. If an eligible unmarked row received a smaller control while a marked row received the current one, swapping equal amounts preserves feasibility and improves marked gain. Ties within a label are immaterial, since every eligible row can receive any smaller remaining control. The resulting marked total is 17,273, giving $2(17273)-35276=-730$.
+
+For both fixed tests a new mark enters just above the boundary, on m465 for R and m445 for E. The exact assignments, score edits and denominator checks are in \texttt{independent/certificates-C.json}.
+
+\input{universal}
+\subpage{The two date conventions cannot share an optimal table}
+There is a further obstruction even before perturbing scores. A common maximizing table exists across the two starts within each convention. No single table attains all four primary upper bounds across both date conventions, even if the dates may differ between conventions.
+
+To see this, work in the 700 window and first lower all flexible unmarked TR8 dates. This preserves optimality if attained. The last layer's minimum unmarked contribution is strictly positive, 236 units under E and 301 under R. A flexible control assigned below its largest effective date would increase this last layer's lower bound if it left the cap. Hence every control permitted to reach 862 must do so in these two maximizers.
+
+At 862, saturation for E uses every capped column exclusively on unmarked rows reaching 862. Returning the five additional capped columns to their registry dates below 700, on the same edges, must increase the unmarked contribution by
+\[
+                 5\cdot13\cdot162=10530.
+\]
+The required increase from one exact minimum to the other is only $26852-16475=10377$. The discrepancy is precisely 153. This demonstrates the difference between keeping one table across the two windows and demanding an additional, cross-scenario coupling.
+
+\topic{Exactly seven loss totals}\label{sec:loss}
+At the two documented maxima under E, $P_{700}=24899$ in scaled units and $153=(Z_{700}-24746)+L_{700}$. The second term can vary. With treated dates initially minimized and controls maximized, the spare mass of long controls above active unmarked rows is positive only on days 701--703 (31 per day), 704--706 (18) and 732--734 (2). Adding a day to a flexible unmarked row costs 18 units of capacity in that layer. Any excess strictly increases the unmarked lower bound, which no other layer can reduce. Thus at most six effective days can be added. Each count from zero to six is possible. In the saved table m485 sends 13 units to m333 and five to m379, both ending at 706. Keep its date 104 or set it to any integer from 701 through 706 without altering either window's gains. Hence $L_{700}\in\{45,63,81,99,117,135,153\}$ exactly on the integer grid. See \texttt{results/loss-set.csv}.
+
+\topic{End-date sensitivity and sampling}
+The calculations concern potential rearrangements of this finite panel. They do not assign probabilities to alternative pairings, deaths beyond the registry, or adversarial score edits. Positions absent from the archive carry the original group weights. Without their inclusion, or if the group readouts depended on a common matched design, the margins and the bound would change. In particular the completed-score scenario should not be read as a distributional imputation.
+
+\topic{Code and original sources}
+The accompanying package supplies a reduced panel, a calibration of the numerical curve vertices and checksums for the public inputs. The scripts rebuild the extracts from the pinned inputs, check assignments and score edits using integer or rational arithmetic, and reproduce the figures. The flow check uses the reduced panel. Separate checks recovered the source links. Data and curve summaries adapt~\cite{iiams,figshare} under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Software v1.0.0 is archived at \href{https://doi.org/10.5281/zenodo.25713658}{10.5281/zenodo.25713658}.
+
+
+\page{When can a single window require an interior?}\label{sec:criterion}
+Consider a design question. Fix the masses, marks and $q$, allow the integer dates and intervals to vary without a fixed cap, and require the denominator to stay positive throughout. Does \emph{some} instance need an interior to pass? This is stronger than asking whether an interior point improves a score while an endpoint also passes.
+
+\begin{proposition}[Overlap test]\label{prop:mass}
+Consider all orders of the controls and all orders within the two treated blocks, marked first. In their mass-overlap table, discard orders having no mixed column. In the mixed column let $d$ be the unmarked mass, $h$ the overlap with the last unmarked row of the whole order (possibly zero) and $u$ the total mass of that last row. Let $z$ run over the positive prefix sums of the marked overlaps. Some instance requires an interior if and only if, for some order and prefix,
+\begin{equation}\label{eq:slope}
+                      qh < (1-q)z < qd .
+\end{equation}
+This holds separately for the weak and strict tests.
+\end{proposition}
+
+\begin{proof}
+Choose the cut as zero by construction for sufficiency. For necessity, in a passing instance with no passing endpoint vector, take a feasible vector maximizing the sum of the control dates. Sort to the overlap table. There must be an interior mixed column, since pure columns can be pushed to their endpoints. Denote its date by $v$. It is above the cut since otherwise it could be lowered without cost.
+
+Increasing $v$ by one must fail. Integer knots imply that the right slope of its signed score is negative. The last unmarked row must have date greater than $v$. Otherwise increasing the mixed date to its upper endpoint eliminates all unmarked gains because the other unmarked columns are already at least $v$. Uniform positivity then gives a strict pass. The marked rows above $v$ contribute a prefix of overlap $z$. The right slope gives $qh<(1-q)z$. Moving to the lower endpoint must also fail, since all pure controls could then be moved to endpoints. Somewhere to the left the slope is positive, with at least $z$ marked mass active and at most $d$ unmarked mass active. This gives the other inequality.
+
+\clearpage
+Conversely, write $p=1-q$ and let $L$ be the mass of controls preceding the mixed one. Put $\delta_+=pz-qh$ and $\delta_-=qd-pz$. Pick an integer $T$ so large that $\min(\delta_+,\delta_-)T>qu$. Fix the preceding controls at zero, the following controls at $2T$ and give the mixed column interval $[0,2T]$. Use treated date $2T$ through the chosen marked prefix and zero for the remaining marked rows. Put all unmarked dates at $T$ except the last, at
+\[
+               H=2T+\left\lceil\frac{2pLT+\delta_+T}{qu}\right\rceil-1.
+\]
+This last date exceeds $2T$, guaranteeing a positive denominator. The chosen orders remain valid for every value of the free date. Write $f$ for the optimal signed score as a function of that date. Then
+\[
+ f(2T)=2pLT-qu(H-2T),\quad f(T)-f(2T)=\delta_+T,
+ \qquad f(T)-f(0)=\delta_-T .
+\]
+Only the mixed column changes. The ceiling gives $0<f(T)\le qu$. Both endpoints fail strictly.
+\end{proof}
+
+For equal weights within each arm and $n\ge m$, let $k$ be the number of marked rows and $\theta$ the fractional part of $nk/m$. Each mixed control then meets one row from either side of the boundary. The test reduces to $0<\theta<q$ and at least two unmarked rows. With just one, the mixed unmarked mass is all from the last row, and~\eqref{eq:slope} is impossible. In the male panel, four and five marked positions give $\theta=7/13$ and $12/13$. Thus neither design can force an interior for a single half test with fixed treated dates. This conclusion alone cannot settle the two changing-label windows.
+
+\topic{A case that does not round}
+Take four equal rows at $(6,6,9,0)$, equal control intervals $[0,5]$ and starts 0 and 3. The first row is always marked, the second switches on and the others are never marked. Pair rows 1 and 3 with dates 0 and 5. Split rows 2 and 4 equally across dates 4 and 5 on the remaining two controls. Both margins in row units are $1/2$. In any integer permutation with late gain $u$ on the switch row the scores are bounded above by $2-u$ and $u-1$. No integer makes both positive. This concerns replacement by a permutation, not the number of interior columns in a fractional table.
+
+\subpage{Single-window control weights and additional starts}\label{sec:weighted}
+\topic{One window with unequal control masses}
+Given positive partition weights $v_j$ of sum $S$, put control masses $v_j/S$ on identical intervals $[0,L]$, $L=2S$. Give the two treated rows equal mass, with a marked date $L+1$ and an unmarked date $2L$. Use one window starting at zero and the half threshold.
+
+With a partition one can send all marked mass to dates zero and all unmarked mass to $L$, for signed gain $1/2$ in normalized units. For a general table let $a_j,b_j$ here denote the two incoming masses of control $j$. The loss from that ideal is
+\[
+             \sum_j\{a_j y_j+b_j(L-y_j)\}
+                \ge L\sum_j\min(a_j,b_j).
+\]
+Let $I=\{j:a_j\ge b_j\}$. Then
+\[
+        \left|\sum_{j\in I}\nu_j-\half\right|
+           \le\sum_j\min(a_j,b_j).
+\]
+This follows by subtracting the marked mass over all columns. Without a partition the left side is at least $1/(2S)$. Even the weak test fails. A date vector and an ordered table give a polynomial certificate on the integer grid. Thus both tests are NP-complete in this weighted single-window class.
+
+\topic{More than two distinct starts}
+For equal uniform arms and nondecreasing marks the $n-2$ bound in Theorem~\ref{thm:sharp} remains sharp for any finite number $K\ge2$ of distinct starts at half with real dates. For $n=2$, take an always-marked row at 3, an unmarked row at 1, partners at 0 and 1 in $[0,1]$, and $K$ distinct starts in $[0,1]$. All tests pass strictly. For $n\ge3$, take the strict equal-arm construction at half, with scale four and the one-day increase on A. Translate treated dates, the high endpoint of the common interval and the later cut by $s=K-2$. Leave the lower endpoint at zero. Use cuts $0,\ldots,s$ with the original early marks and a last cut $s+16k$, $k=n-2$. Give A partner date zero, B the last cut and C the upper endpoint.
+
+At each early cut $t$ the signed sum in row units is $s-t+1$ and the last one gives $1$. Replacing each control date $y$ by $(y-s)_+$ maps the last two tests back to the two-window instance and does not increase the number of interiors. Fewer than $k$ would contradict the earlier bound. The extra tests are distinct, without any claim that each is logically indispensable.
+

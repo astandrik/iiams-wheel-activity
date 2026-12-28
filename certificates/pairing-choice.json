@@ -1,0 +1,38 @@
+{
+  "both": [
+    {
+      "open": true,
+      "radius": "0.012959602"
+    },
+    {
+      "open": true,
+      "radius": "0.018451535"
+    },
+    {
+      "open": false,
+      "radius": "0.064436906"
+    },
+    {
+      "open": false,
+      "radius": "0.260556442"
+    }
+  ],
+  "recorded": [
+    {
+      "open": true,
+      "radius": "0.020654663"
+    },
+    {
+      "open": true,
+      "radius": "0.02144969"
+    },
+    {
+      "open": false,
+      "radius": "0.0893101"
+    },
+    {
+      "open": false,
+      "radius": "0.324428684"
+    }
+  ]
+}

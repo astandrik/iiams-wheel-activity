@@ -1,0 +1,132 @@
+\subpage{Exactly when all control dates can be forced inside}\label{sec:size}
+The last line of Theorem~\ref{thm:sharp} takes a worst case over treated sample sizes. The following result proves that line and locates the boundary for every fixed pair $(m,n)$. Let $h=m/n$ be the capacity of each control in units of one treated row. A control date is interior when it lies strictly between the two endpoints of its original interval.
+
+\begin{sizebound}
+Fix $m\ge1$, $n\ge2$ and rational $0<q<1$. Assume equal weights within each group, two nested windows, nondecreasing binary marks, a common control interval, complete pairing support and positive totals for both cuts at every admissible table and date vector. There exists a feasible instance for which \emph{every} joint witness requires all $n$ dates to be interior exactly in the following cases.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item For $0<q\le1/2$, the condition is $h>1/q$.
+\item For $1/2<q<1$, put $v=1/(1-q)$ and $s=\lfloor v\rfloor$. The condition is $h>v$ and
+\begin{equation}\label{eq:band}
+       h\ \notin\ \left[1+\frac{s-1}{q},\,\frac{s+1+v}{2}\right].
+\end{equation}
+An interval with its left end above its right end is empty.
+\end{itemize}
+The criterion holds separately for weak and strict tests in both windows. Integer data suffice for the examples, even when witnesses can choose real dates. The same classification holds on the integer grid with integer inputs.
+\end{sizebound}
+
+\topic{A nonmonotone example}
+At a target of one half, the smallest treated size forcing all dates inside in some instance is $2n+1$. Above half, increasing $m$ can destroy this possibility and then restore it. At $q=3/5$ one needs $h>5/2$ and must exclude $[8/3,11/4]$. With ten controls, the sizes 26, 27 and 28 thus give yes, no and yes. At $m=27$ the counts derived below force $k=1$, $e\ge2$ and $\rho\ge3/10$, so $(1-q)(h-\rho)\le24/25$ falls short. Each sample size defines a new class of possible instances (Figure~\ref{fig:band}).
+
+\topic{Proof strategy}
+Use a lower-end exchange at the earlier start, then an upper-end exchange at the later start. These impose two integer counts on any instance forcing all dates inside. In the converse a different weighted sum excludes all endpoint choices. Eliminating the counts yields~\eqref{eq:band}.
+
+\subpage{The low column and the lower endpoint}\label{sec:low}
+Write $p=1-q$, use starts $u<c$ and let $[a,b]$ be the common interval. Let $D_1=mF^q_u$ and $D_2=mF^q_c$. In these units each row has mass one, with coefficients $p,-q$ even at $q=1/2$. Suppose a witness passes both tests and no passing witness uses any endpoint.
+
+If a control date is at or below $u$, move it to $a$ without changing the gains. If $b\le c$, sort for the early test. Late scores are invariant. Some column is pure in the early order because $n\ge2$. Move it to its preferred endpoint. Likewise, no all-high choice ($y_j\ge c$ for all $j$) can pass the early test. If it could, sort for early. The late score dominates early at those dates. A pure marked column can move to $a$, improving both scores weakly. A pure unmarked column can move to $b$, preserving the all-high property and the early test.
+
+Thus $a<c<b$ and some column is low, with $u<y_j<c$. Sort the low columns for the early test, keeping each row's total mass on these columns fixed. This leaves the late score unchanged. In the first low column $J$, at date $z$, let $L$ be the mass from early marked rows active there ($x_i>z$). If $L\ge qh$, lowering $z$ to $a$ cannot hurt. Each active marked unit gains the full effective displacement, and every other unit costs at most that much. This contradicts our assumption.
+
+So $L<qh<h$. Every unit in the low block from early marked rows with $x_i>z$ is in $J$. Raise all other low dates to $c$. This cannot hurt either score. Column $J$ must improve early strictly over its value at $c$, since the all-high test fails. If $N$ is its mass from early unmarked rows with $x_i\ge c$, that improvement is at most $(pL-qN)(c-z)$. Consequently
+\[
+             0<L<qh,\quad N<ph,\quad h-L-N>qh-L.
+\]
+The remaining mass in $J$ has either a short unmarked row ($x_i<c$) or an early marked row inactive at $z$. It has zero late gain.
+
+Let $k$ count \emph{all} early marked rows in the table with $x_i>z$. Exchange $\min(k-L,qh-L)$ of their high-column mass against this remaining mass in $J$. The incoming mass is marked at both starts. The outgoing mass stays inactive or moves to a smaller early unmarked gain. Neither score falls. If $k\ge qh$ this permits the lower endpoint. Hence $1\le k<qh$, and all $k$ rows can be placed in $J$.
+
+\subpage{Two counts and a long unmarked row}\label{sec:long}
+Exclude those $k$ rows from the following partition. Of the remaining rows let E be the $e$ short ones with $x_i\le c$. Short rows marked early are inactive even at $z$. Long rows among the remainder are early unmarked. Denote by S those that switch to marked and by D those that stay unmarked. There must be at least $(h-k-e)_+$ long unmarked-at-entry units in $J$. Its early improvement over moving to $c$ is therefore bounded above by
+\[
+         \beta(c-z),\qquad \beta=pk-q(h-k-e)_+
+                      =k-q\max(k,h-e).
+\]
+Thus $\beta>0$, or $e>h-k/q$. At least $\rho=(k+e-h)_+$ units of E are in high columns.
+
+\topic{A D row must extend beyond the upper endpoint}
+Suppose all D dates are at most $b$. Record both scores and put $W=pD_1+qD_2$. Raise all high columns to $b$. The early score cannot fall because there is no active early marked mass there. The contribution to $W$ from S on high columns is zero, that from E is zero, and the D contribution improves weakly. If late passes we have an endpoint. Otherwise it has fallen below the recorded score.
+
+Exchange D mass in $J$ for S mass in the high columns. For one unit of each put $d=x_{\rm D}-c$ and $r=\min(x_{\rm S}-c,b-c)$. Both are positive. The changes are
+\[
+        \Delta D_1=q(d-r),\qquad \Delta D_2=qd+pr,\qquad \Delta W=qd.
+\]
+The common early increment $c-z$ cancels. Stop at the recorded late score, splitting the last exchange if needed. Interpolate tables at the \emph{same new dates}. At restoration $pD_1=W-qD_2$ is at least its recorded value.
+
+If high S runs out first, all S now has maximal late gain in $J$, and D's late contribution cannot be worse than before. The recorded late value has thus been reached. If low D runs out first, no negative late gain remains. Uniform positivity makes the late test pass strictly. If late is still below its recorded value, the inequality for $W$ ensures an even larger early score. The argument includes an empty class at the outset. Each case gives an endpoint witness, which is a contradiction.
+
+\subpage{The upper endpoint and the excluded interval}\label{sec:upper}
+Put one full unit of the long D row with $x_{\rm D}>b$ in a latest high column $J'$ of date $t$. Its capacity exceeds one since $qh>1$. Exchange only the missing fraction for equal mass in that column. At either cut the long D row reduces its gain by the full effective displacement. A displaced negative unit gains at most that amount and a displaced positive unit only helps. The concentrated $k$ early rows stay in $J$. The high columns still contain at least $\rho$ units of E.
+
+Record the new scores. Raise $J'$ to $b$. Early and $W$ cannot fall. Suppose $p(h-\rho)\le1$. If late has fallen below its recorded value, exchange S from $J'$ with E from other high columns until $J'$ holds at least $\rho$ of E, no S remains, or the recorded late score is restored. Such exchanges leave $W$ unchanged. They can only help the late score, because short E is inactive on high columns.
+
+Any displaced S now has a date at most $t$. Only S still in $J'$ can have lost late gain relative to the recorded scores. If not stopped early, its mass is at most $(h-1-\rho)_+$. The unit of long D gains $q(b-t)$ in the signed late score, so that the net change is at least
+\[
+              [q-p(h-1-\rho)_+](b-t)\ \ge\ 0 .
+\]
+We may therefore stop exactly at restoration using fractional mass. The inequality for $W$ then preserves early as well. This contradiction gives the necessary conditions
+\begin{equation}\label{eq:counts}
+   1\le k<qh,\quad e>h-k/q,\quad \rho=(k+e-h)_+,\quad p(h-\rho)>1.
+\end{equation}
+
+\topic{Necessity of the excluded interval}
+These conditions imply $qh>1$ and $ph>1$. For $q>1/2$ take $v=1/p$, $s=\lfloor v\rfloor$ and suppose $h$ lies in the interval in~\eqref{eq:band}. Its upper endpoint is strictly less than $s+1$. Thus $qh<h-1<s$ and $k\le s-1$. Its lower endpoint then gives
+\[
+          k+e>h-pk/q\ \ge\ 1+(s-1)/q-p(s-1)/q=s.
+\]
+By integrality, $\rho\ge s+1-h$. The upper endpoint gives $h-\rho\le 2h-s-1\le v$, contrary to~\eqref{eq:counts}. Only mass, never a control date, was interpolated in the necessity proof.
+
+\subpage{Choosing counts and constructing a witness}\label{sec:alln}
+For $q\le1/2$ and $h>1/q$ take $k=1$ and $e=\lfloor h\rfloor-1$. Then $1\le h-e<2\le1/q$ and $\rho=0$. This gives~\eqref{eq:counts}.
+
+For $q>1/2$ let $h>v$ be outside the excluded interval. Choose
+\[
+                k=\lceil qh\rceil-1,\qquad e=\lfloor h-k/q\rfloor+1.
+\]
+Then $k\ge s-1$ and $e\in\{1,2\}$. If $k\ge s$, then $pk/q\ge1$ and $k+e=\lfloor h-pk/q\rfloor+1\le h$. If $k=s-1$ and $h\ge s+1$, again $k+e\le h$. In the remaining case $v<h<s+1$ and $k=s-1$. Here $e=2$ exactly when $h\ge1+(s-1)/q$. If so, being outside the interval forces $h>(s+1+v)/2$, hence $h-\rho=2h-s-1>v$. Otherwise $\rho=0$. This proves~\eqref{eq:counts} in every case.
+
+\topic{A feasible interior solution}
+These choices give $e<h$, a requirement only for our construction. Then $A=m-k-e-1>0$ since $A\ge(n-1)h-\rho-1>0$. Set $\gamma=p(h-\rho)-1>0$, $\lambda=(qh+1)/\gamma$, $C=A/\beta$ and $c=1+C$. Write $d_0=p(A+k)/q$. Choose positive rationals
+\[
+ w<\min\{1,d_0\},\quad\lambda p w(e-\rho)\le A,\qquad
+ \epsilon<\min\left\{q(d_0-w),\,\frac{\min(qh-k,w)}{1+\lambda}\right\}.
+\]
+Put $d=d_0-\epsilon/q$. Use starts $0,c$, common control interval $[0,c+w]$ and a cap covering all dates.
+\begin{center}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Class & Marks & Rows & Treated date\\
+\midrule
+B & $(1,1)$ & $k$ & $c+1$\\
+S & $(0,1)$ & $A$ & $c+1$\\
+D & $(0,0)$ & 1 & $c+d$\\
+E & $(0,0)$ & $e$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Long rows ensure positive totals under every table. At all dates $c$ the late margin is $\epsilon$ and the early one $\epsilon-A$. Move one column to 1 with all B rows, $\min(e,h-k)$ of E and $(h-k-e)_+$ of S. There is enough S since $(n-1)h>1$. Late is unchanged and early gains $\beta C=A$. Thus both margins are strictly positive.
+
+\subpage{Excluding every endpoint, including fractional pairings}\label{sec:price}
+For any competing table let $b_j,d_j,e_j$ denote the B, D and E masses in column $j$. Set $z_j=(c-y_j)_+$, $u_j=(y_j-c)_+$ and $E_H=\sum_{u_j>0}e_j$. Use $D_1+\lambda D_2$ in place of $W$. Compare to the same table with all dates $c$. No feasibility is assumed for this competitor. In a low column the early change is
+\[
+ \sigma_j\min(z_j,C)+(b_j-qh)(z_j-C)_+,\qquad
+ \sigma_j=b_j-q(h-e_j).
+\]
+Late stays fixed. Two low coefficients sum to at most $k-2qh+qe<0$, so at most one is positive. Such a coefficient is at most $pk$, and also at most $k-q(h-e+E_H)$. Put $R=(E_H-\rho)_+$. Together these bounds give at most $C(\beta-qR)_+$ for the first segments in all low columns. Movement below 1 costs at least $qh-k$ per unit.
+
+For each unit above $c$, the early increase is at most $qh$ and the late change is $-[p(h-e_j)-d_j]\le-[p(h-e_j)-1]$. Since
+\[
+   \sum_j e_j u_j\le \rho\sum_j u_j+wR,\qquad \lambda\gamma-qh=1,
+\]
+the combined high contribution is at most $-\sum_j u_j+\lambda pwR$. The first inequality follows from $\sum_{u_j>0}(e_j-\rho)_+\le R$ and $u_j\le w$.
+
+For $0\le R\le e-\rho$, convexity gives
+\[
+              C(\beta-qR)_++\lambda pwR\le A.
+\]
+At zero the left side equals $A$. At $e-\rho$ the first term vanishes because $\beta-q(e-\rho)=k-qh<0$, and the second is bounded by construction. Therefore
+\[
+ D_1+\lambda D_2\le(1+\lambda)\epsilon
+    -(qh-k)\sum_j(1-y_j)_+-\sum_j(y_j-c)_+ .
+\]
+One endpoint alone makes this negative even for weak tests. Scale all times, including starts, cap and witness dates, by a common denominator. Scores scale by the same factor and real competitors scale back. This proves Theorem~7A and the last line of Theorem~\ref{thm:sharp}, since sufficiently large integral $h$ always qualifies. \hfill$\square$

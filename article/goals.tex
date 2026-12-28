@@ -1,0 +1,19 @@
+\subpage{Different goals in different windows}\label{sec:goals}
+A proposed target share might vary with the observation window. The fixed list of candidate dates in Theorem~\ref{thm:one} cannot be reused automatically. For example, take three marked rows at 5 and one unmarked row at 14. Two controls have dates 0 and $z\in[1,3]$. Both arms have uniform margins. At starts 0 and 1, respectively, the ordered table gives the maximum shares
+\[
+       \frac{15-z}{29-2z}, \qquad \frac{13-z}{27-2z}.
+\]
+The first increases and the second decreases. Requiring at least $13/25$ and $11/23$ forces $z=2$. No treated date lies in the interval. The two endpoints also fail the strict targets $0.519$ and $0.477$, although 2 passes both. Here the later target is smaller. The two targets ask the mixed column to move in opposite directions.
+
+\begin{varygoals}
+Under the assumptions of Theorem~\ref{thm:lists}, if controls have equal mass, the same tractability conclusion holds with separate rational $q_c\in(0,1)$ at the different cuts.
+\end{varygoals}
+\begin{proof}
+Uncross within lists and form the ordered table. If $n\alpha$ is integral there is no mixed rank. Push all columns to their preferred endpoints and require the marked prefixes to have total length $n\alpha$. Otherwise the mixed rank is known, $s=1+\lfloor n\alpha\rfloor$. Its overlaps $w_{is}$ depend only on the treated order and weights, with ties fixed once. This is the classical northwest corner rule~\cite{klinz}. Enumerate its identity $j$. Remove its mass $w_{is}$ from each treated row $i$. The two remaining groups have fixed residual masses. Within each remaining list the marked-only controls form a prefix and their lengths sum to $s-1$.
+
+Apply the prefix program to the residual masses, omitting the reserved terms in $L_t^+,L_t^-$. Replace $m_t,n_t$ and the total unmarked mass by the corresponding residual quantities, without renormalization. The reserved column now contributes
+\[
+        \sum_i w_{is}(r_i-q_c)\,g_c(x_i,z)
+\]
+at cut $c$. Split its interval at the treated dates and all cuts. On each piece this contribution is affine in $z$ independently of the prefix lengths. The residual tables and the reserved column always recombine into a legal table. Conversely pushing pure columns and recoupling inside the two residual groups cannot reduce a signed score. Maximize common slack on each piece with at most $w+1$ integer variables, including $z$ only on an integer grid. The sign of the best slack decides the weak or strict test.
+\end{proof}

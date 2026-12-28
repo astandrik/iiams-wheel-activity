@@ -1,0 +1,13 @@
+\subpage{What is inherited from interval optimization?}\label{sec:prior}
+Our relations between starts are built on existing optimization tools. It is useful to locate the precise overlap, especially for Theorems~\ref{thm:lists} and~\ref{thm:hard}.
+
+\topic{Intervals and prefix counts}
+Xiang and Kreinovich~\cite[Section 4.1]{xiang} and Nguyen et al.~\cite[Chapters 15--16]{nguyen} consider upper variance under interval uncertainty. Their non-nested groups admit the same order of both endpoints. In each group they choose a prefix at lower ends and a suffix at upper ends. Containment in the \emph{open} interior of another interval is the ordering obstruction. Equal lower or upper endpoints do not force an additional list. The general enumeration of $w$ prefix lengths takes up to $(n+1)^w$ choices.
+
+One integer count per type and concave prefix contributions also occur in the multicover formulation of Bredereck et al.~\cite[Section 3.1]{bredereck}. In our calculation, $\min(k,A)$ is the sum of the first $k$ terms in a list of $A$ ones followed by zeros. Neither this function nor the list decomposition is new. The transport step reserves a single control date even when two label groups both use that column. Recoupling the residual groups preserves the one-sided inequalities for every cut. It yields the stated dependence on $w$ with a polynomial exponent independent of $w$.
+
+\topic{Fixed locations, moving atoms and interior coordinates}
+For a single objective in a Wasserstein ball, Gao and Kleywegt~\cite[Corollary 2]{gao} give an extremal representation under appropriate existence conditions in which at most one empirical atom need split. Our quantity in Theorem~\ref{thm:sharp} counts columns with dates in the interiors of their own original intervals. This can be large even if those dates take only two distinct values. A column may send weight to many rows, but that entire column uses a single date. Yue et al.~\cite[Theorems 3--4]{yue} bound support in linear optimization over a Wasserstein ball. Nutz and Wang~\cite[Example 5.6]{nutz} treat unequal empirical masses with fixed marginals and a direction constraint. In our setting a control date can move. Replicating a column and allowing its copies to move independently would change the problem.
+
+\topic{Matching versus partial identification}
+We use the language of feasible records. Marginal laws and a matching restriction do not by themselves identify a causal effect. The aim is to bound a descriptive statistic given a particular definition of return and a set of allowable records.

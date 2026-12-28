@@ -1,0 +1,75 @@
+\page{A question about the mice behind a group contrast}\label{sec:set}
+In a lifelong feeding study, Iiams and colleagues~\cite{iiams} reported a 12\% higher median lifespan in male C57BL/6J mice assigned to eight-hour time-restricted feeding (TR8). They also reported gains on a composite healthspan measure. Two such group comparisons leave an individual question open. Are the longer records concentrated among animals whose activity fell and then returned to their earlier level?
+
+This paper asks a narrower question that the released data can address. Compare one TR8 record with one unrestricted (AL) record. If the first supplies 20 more days in an age window, count 20 positive days. If the second supplies 20 more, count zero positive days and 20 days in the other direction. For each TR8 mouse, determine whether its wheel scores document a return before the window. What fraction of all positive days could be carried by TR8 records with this mark? Every mouse keeps its original weight. The pairing is unknown, so the answer is a bound.
+
+\topic{Why two windows matter}
+Imagine that the first question concerns days after age 700, and the second concerns days after age 816. The animal has one end date. Its earlier and later scores can yield different labels, but it cannot receive a more favorable end date each time we ask the question. A pairing chosen to explain the earlier days may contradict the pairing needed later. Figure~\ref{fig:overview} reports pairs of upper bounds for which this potential conflict was checked explicitly.
+
+\topic{Contributions}
+The application separates documented returns, hypothetical completions and changes to already recorded scores. The comparison has a useful asymmetry. With dates as recorded for named mice, even arbitrary completion of eligible missing scores cannot make half the positive days follow a return. Yet a small number of changes in the classification of complete histories can do so. We also quantify how the answer changes across pairings that were equally good before any edits (\sect{sec:choice}).
+
+The application uses a fixed-date test after candidate end dates have been chosen. The structural results ask when separate calculations may safely be joined. For fixed dates we derive a common ordering test for the intersection of optimal pairings. For interval-valued dates we distinguish the number of interior choices from the difficulty of making them. With fixed marks, one interior date suffices across any number of nested windows. Even when none is needed, a joint decision can be NP-complete. Under Theorem~7A's nondecreasing marks, common interval and equal weights within arms, some examples with ten controls at target $3/5$ force all dates inside for 26 or 28 treated rows. None can do so for 27.
+
+\page{Records, returns and end dates}\label{sec:data}
+Our input is version 1 of the Iiams public archive~\cite{figshare}. We restrict attention to males in the TR8 and AL arms because this is where the original study reported a lifespan difference. This retrospective choice precludes a new confirmatory sex comparison. Our two age windows and the five-score rule were fixed in earlier analyses of these same mice. They were not outcomes prespecified by the original investigators.
+
+\topic{Keeping the original denominators}
+The paper reports 78 and 108 male assignments. The registry contains 77 and 104 corresponding IDs. We preserve the five unlinked positions with unknown dates. Each TR8 position carries 18 units and each AL position 13, for 1,404 units per arm. Pairing mass may split. An animal's date and its score history may not. This rule allows us to compare the two groups at their original proportions without discarding 30 controls.
+
+\topic{What counted as a return}
+Write $(a,b,c',d,e)$ for five successive standardized values of \texttt{wheel\_average}. A documented return requires all five and
+\begin{equation}\label{eq:mark}
+          \min(b,c')<a\le \min(d,e).
+\end{equation}
+The first value supplies the personal reference. The second or third must fall below it. The final two must reach it. A stricter version replaces the first minimum by a maximum. Figure~\ref{fig:sequence} gives three examples. The indicator describes a recorded sequence. No minimum dip or clinically meaningful improvement is required. Regression to the mean can produce this pattern. A low initial reference, natural fluctuation or a change in the measurement schedule can all affect the classification.
+
+\newfig{sequence}{Examples from the first window. B denotes the personal reference. A minus indicates a lower score, a plus a score at least as high. Both m415 and m397 pass the primary rule. Only m415 passes the stricter rule. The dark segment shows recorded time after 700, capped at 862.}{fig:sequence}
+
+\subpage{Calendar and missing records}\label{sec:calendar}
+The first five block starts are 585, 606, 627, 648 and 669 days of age. The second set starts at 711, 732, 753, 774 and 795. We skip the block at 690 because it crosses 700. Our two windows are $\win{700}$ and $\win{816}$. Both count days strictly after the start through the same cap. Their maximum lengths are 162 and 46 days. The personal reference is reset in the second set.
+
+The public code describes a three-week grid with a 14-day minimum span before the listed end. We require a registry span of at least 21 days from a block start to count the value as a full-block reading. Of 1,860 positions, 50 lack an ID and 375 have no grid row. The 1,435 linked rows include five blanks and 22 scores whose spans are too short. We retain 1,408 readings. The linkage ledger records the source line for each match. A span check alone cannot establish continuous coverage or exact timing of the underlying counts. The archive supplies standardized scores. It does not contain the hourly SQLite source used to construct this field. A common positive rescaling and shift preserve~\eqref{eq:mark}.
+
+\begin{center}
+\captionof{table}{Availability of complete histories. Every denominator includes early endings and unlinked positions. The strict rule requires two decreases relative to the reference.}\label{tab:coverage}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Start & Arm & Assigned & Complete & Return & Strict\\
+\midrule
+700 & TR8 & 78 & 67 & 4 & 2\\
+    & AL  &108 & 85 & 6 & 1\\
+816 & TR8 & 78 & 53 & 5 & 1\\
+    & AL  &108 & 50 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only TR8 marks enter the numerator. The AL counts in Table~\ref{tab:coverage} describe ascertainment. The four and five documented TR8 returns occur in disjoint sets of mice. Many positions never have a full opportunity to satisfy~\eqref{eq:mark}. A missing return flag records a lack of documentation, with several possible explanations.
+
+\topic{Two end-date conventions}
+Under \emph{recorded dates} we use the registry value for every named position. An unlinked position can have any end date from day 1 to the cap. Under \emph{extended dates} four named TR8 and five named AL records can also extend from their registry date to the cap. Those IDs are inferred conditionally from the survival curves (\sect{sec:source}). This is a stress test of analysis choices. Actual survival after a recorded death is impossible. We do not use the extension analysis as an estimate of survival.
+
+\page{The quantity being bounded}\label{sec:estimand}
+For $m$ treated and $n$ control positions let $x_i$ and $y_j$ be their end dates capped at a common $H$. A cut $c$ leaves $\pos{x_i-c}$ days. With $u_+=\max(u,0)$, the positive difference on edge $(i,j)$ is
+\begin{equation}\label{eq:edge}
+ g_c(x_i,y_j)=\big((x_i-c)_+-(y_j-c)_+\big)_+
+             =\big(x_i-\max(c,y_j)\big)_+.
+\end{equation}
+The row label $r_i^c$ equals one for a return. A pairing $\pi$ is any nonnegative table with row sums $\mu_i>0$ and column sums $\nu_j>0$, each side summing to one. In particular, a row of weight $1/78$ may have several partners. All edges are available. A feasible history fixes one date per position and all its marks, before applying that same table in every window.
+
+\begin{align}
+ U_c&=\sum_{ij}\pi_{ij}r_i^c g_c(x_i,y_j), &
+ V_c&=\sum_{ij}\pi_{ij}(1-r_i^c)g_c(x_i,y_j), \label{eq:UV}\\
+ P_c&=U_c+V_c, &
+ G_c&=U_c/P_c. \label{eq:G}
+\end{align}
+A sufficient condition for $P_c>0$ for every pairing is
+\[
+ Z_c=\sum_i\mu_i(x_i-c)_+-\sum_j\nu_j(y_j-c)_+>0.
+\]
+Indeed $P_c=Z_c+L_c$, where $L_c$ is the weighted sum of the opposite positive parts. All eight main scenarios meet this condition uniformly. We require positive denominators whenever interpreting a ratio.
+
+\topic{A threshold and a maximum are different questions}
+For a target $0<q<1$ put $F_c^q=(1-q)U_c-qV_c$. Then $G_c\ge q$ exactly when $F_c^q\ge0$. At half we often use the doubled score $F_c=U_c-V_c$. Testing a proposed ratio by its signed difference is standard fractional programming~\cite{dink}. Maximizing a signed difference by itself need not maximize a ratio. Here a special property at fixed dates lets us maximize $U_c$ and minimize $V_c$ simultaneously.
+
+Neither $G_c$ nor $U_c/Z_c$ is a proportion of mice. The latter can exceed one. Our question concerns the former. The pairing does not reconstruct two potential outcomes of a single animal. The marks say nothing about activity on the counted days themselves.

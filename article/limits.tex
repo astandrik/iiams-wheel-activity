@@ -1,0 +1,10 @@
+\subpage{Interior dates and breakpoints}\label{sec:break}
+\newfig{size-map}{Under Theorem~7A, can a feasible instance force all ten control dates inside? Circles mean yes and crosses mean no. The outline marks the three cases at $q=3/5$ discussed in \sect{sec:size}. The inputs are hypothetical.}{fig:band}
+
+\topic{Original intervals and breakpoints}
+An interior date in this theorem may be a cut or a treated date. This distinction changes the answer for continuous time. For $K$ windows and arbitrary marks, any feasible solution with real dates can be replaced by one having at most $K-1$ dates away from all breakpoints, where each column's breakpoints include its endpoints, the cuts and the treated dates in its interval.
+
+To see this, fix a feasible table. Restrict each column to one closed segment between successive breakpoints containing its date. Each signed margin is affine on the resulting box. For the old solution $y^0$, maximize $t$ subject to $F_c^q(y)\ge F_c^q(y^0)+t$ at all $K$ cuts. At the optimum $t\ge0$ and an optimal vertex exists. If $p'$ original coordinates are strictly inside their segments there are at most $n-p'$ independent box constraints active. With at most $K$ additional active inequalities, vertex rank $n+1$ implies $p'\le K-1$. Thus each original signed margin is preserved or improved. This is a box-specific extreme-point argument related to Udell and Boyd~\cite[Lemma 3]{udell}.
+
+\topic{What is being counted}
+In the construction just two distinct interior values suffice, 1 and $c$. A date at one of these breakpoints still counts as interior to $[0,c+w]$. All $n$ positions count even if their dates coincide. The short rows used in this example do not represent extra mice. Our study calculation has its own masks and permitted choices.

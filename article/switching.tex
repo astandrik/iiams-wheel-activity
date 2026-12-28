@@ -1,0 +1,61 @@
+\page{When the return label changes with age}\label{sec:switch}
+Now suppose the sets of marked rows can grow with successive starts. Each row can switch from zero to one at most once. This is a structural experiment. The two observed sets of TR8 returners are disjoint, so the study requires the more general fixed-date test of Theorem~\ref{thm:joint}.
+
+\begin{theorem}[Interior dates at two starts]\label{thm:sharp}
+Fix $n\ge2$ and rational $0<q<1$. Take two starts $c_1<c_2$ with $r_i^{c_1}\le r_i^{c_2}$ for every row. Use uniform margins within arms, one common interval for the controls and real control dates. Minimize the number of strictly interior control dates over joint witnesses, allowing fractional tables. The worst-case minimum among feasible instances is
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Assumptions & Necessary in the worst case\\
+\midrule
+Equal arm sizes, positive totals & $n-2$\\
+Arbitrary sizes, all edge gains positive & $n-1$\\
+Arbitrary sizes, positive totals & $n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The starts, dates, interval and cap vary across instances. The first row fixes $m=n$. The other rows take the worst case over $m$. The bounds hold separately for two weak and two strict tests. Positive totals means $P_c>0$ for every choice of dates and pairing at each cut. Positive edges is the stronger requirement $g_c(x_i,y_j)>0$ for every admissible edge and date. The examples can have integer input. An interior can coincide with a window start.
+\end{theorem}
+
+\topic{Equal sizes and real dates}
+The argument works for any finite number of nested windows with nondecreasing marks. Remove any final windows in which every row is marked, since those tests pass automatically. If no windows remain, endpoints suffice. Otherwise an instance that passes has at least one permanently marked row and, on the retained windows, at least one permanently unmarked row.
+
+Consider any feasible joint table. We will give each treated row a control of its own, using the fact that all control intervals are identical and the arms are equally large. For a permanently marked row use the lower endpoint $a$. For a permanently unmarked row use the upper endpoint $b$. Both choices improve weakly over the original conditional average for that row.
+
+\subpage{Replacing a conditional distribution by one date}
+For a row first marked at cut $c$, let $Y$ be its original partner date under its conditional distribution in the table. Write $u=\EE g_c(x,Y)$. Since the gain is continuous and nonincreasing on $[a,b]$, choose the largest $y$ in the interval with $g_c(x,y)=u$. For every later cut $s$,
+\[
+ g_s(x,y)=\min\{u,(x-s)_+\}\ \ge\ \EE g_s(x,Y),
+\]
+by concavity of a capped linear function. For every earlier cut $v$ the row is unmarked. If $x>c$ and $b\ge c$, our choice has $y\ge c$. Thus $g_v(x,y)=u\le\EE g_v(x,Y)$. If $x\le c$ or $b<c$, the gain at $c$ is constant and our choice $b$ minimizes all earlier gains.
+
+One control per row now suffices. All retained inequalities are preserved, including strict ones, and at least two dates are at endpoints. The use of continuity matters. We make no rounding argument for an integer grid.
+
+\topic{An example requiring the other $n-2$ dates}
+At half, take $k=n-2\ge1$, $c=4k$, common interval $[0,c+1]$ and starts $0,c$. Measure mass in units of one row and signs in units of $F=U-V$. The following allocation has zero in both signed margins.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Type & Count & Marks & Treated date & Partner date\\
+\midrule
+A & 1 & $(1,1)$ & $c+2$ & $0$\\
+B & $k$ & $(0,1)$ & $c+2$ & $c$\\
+C & 1 & $(0,0)$ & $c+2k+3$ & $c+1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row separately maximizes its contribution to $F_0+2F_c$ at the displayed partner date. A B row loses exactly $|y-c|$ at a different date. Fewer than $k$ interior controls put at least one unit of B mass on endpoints, forcing a negative combined score. For strict inequalities multiply all dates, the cut and the upper endpoint by four, then increase only A's date by one. Both margins become one, but a missing interior costs at least four against a combined allowance of three. These bounds cover fractional tables as well.
+
+\subpage{Changing the target or the arm sizes}
+For general $q$ put $p=1-q$ and use scores $F^q$ in row units. In the same construction take $0<w<T$, set $c=kT/p$ and let $b=c+w$. Give A and B date $c+T$, and C date $b+p(k+1)T/q$. The same allocation with C at $b$ makes both margins zero. In $F_0^q+(2q/p)F_c^q$ a B row loses $q|y-c|$ relative to its best partner. A sufficiently small positive increase in A's date makes the witness strict while adding less than $q\min(c,w)$ to the combined score. Rational choices can be scaled to integers. For $n=2$ the upper bound zero is already sharp.
+
+\topic{Positive edge gains with unrestricted arm sizes}
+Assume that every edge always has positive gain in both windows. With increasing marks, order the rows as always marked, switching, never marked. For fixed dates this order paired to increasing controls optimizes both signed scores. Indeed the treated-date terms sum to constants, leaving only an ordered penalty on $\max(c,y)$.
+
+In a feasible table let $s_j=\sum_i\pi_{ij}(r_i^{c_1}-q)$ be the signed early mass of column $j$. If some $s_j\ge0$, moving it to its lower endpoint cannot hurt either score, since its late signed mass is no smaller. Otherwise increase each date below the later cut $c$ to $\min(c,b)$. The early score increases weakly, the late one stays fixed. If this gives no endpoint, every date is now at least $c$. Raising all to $b$ further improves the early score. The late score dominates the new early score because gains coincide and the marks only increase. At least one endpoint is therefore possible.
+
+For sharpness use $m=nh$ with integer column capacity $h>1/p$ in row units. Put $h$ always-marked rows, $A=h(n-1)-1$ switching rows and one never-marked row. Choose $T>w>0$ with $d=p(h+A)T/q>w$. Set $c=AT/(ph)$. The first two types end at $c+T$ and the last at $c+d$, with control intervals $[0,c+w]$. Place the first type at partner date zero and all others at $c$. Both scores vanish. Increase the first type's dates to add $\epsilon>0$ to each score.
+
+Every column's late signed mass is at least $ph-1$, so total displacement above $c$ is at most $\epsilon/(ph-1)$. Choose this below $w$. In the sorted table two zeros cost $qhc$ on the second column. Choose $\epsilon$ small enough that the early margin is bounded by $\epsilon-qhc+qh\epsilon/(ph-1)<0$ in this case. Thus only one endpoint can be used.
+
+The last line of Theorem~\ref{thm:sharp} follows from the exact fixed-size criterion in the next section.

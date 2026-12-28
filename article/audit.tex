@@ -1,0 +1,105 @@
+\page{A compact certificate for the application}\label{sec:compact}
+
+These pages allow the reader to reconstruct the bounds from small sufficient summaries. The supplement retains all five-score inputs, curve vertices and source addresses so that the summaries themselves can be checked. Except where explicitly divided by 1,404, all sums below are in the study's integer units.
+
+\begin{center}
+\captionof{table}{Effective end dates for the documented primary witness under R. In each block $t$ is the date, $T$ and $A$ count treated and AL positions, and $I$ and $J$ count treated positions marked at the 700 and 816 starts respectively. These are counts at the date, before forming upper tails.}\label{tab:counts}
+\small\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}rrrrr@{\hspace{18pt}}rrrrr@{\hspace{18pt}}rrrrr@{}}
+\toprule
+$t$&$T$&$A$&$I$&$J$&$t$&$T$&$A$&$I$&$J$&$t$&$T$&$A$&$I$&$J$\\
+\midrule
+\readtable cert/time-map.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+Use 700 for all dates at or below 700 and 862 for all dates at or beyond 862. The one unlinked TR8 position is in the first bin, the four unlinked controls in the last. Under E move five more AL positions from the first bin to the last, without changing the documented TR8 marks. To reproduce the two strict rules keep only the marks identified in Table~\ref{tab:ids}.
+
+For the most permissive completions under E move four TR8 positions from 700 and m317 from 715 to 862, marking all five twice. Under R move just the unlinked TR8 position from 700 to 862 and mark it twice. In that case m317 can be marked at 700, keeping its date of 715. For the constrained delays use the actual dates in Table~\ref{tab:excluded} before clipping. For example m485 has 104 days in the registry even though the effective date in Table~\ref{tab:counts} is 700.
+
+\subpage{From the frequency table to a shared plan}\label{sec:tail}
+\begin{center}
+\captionof{table}{Documented TR8 returns, with registry line including the header, capped end and days in the corresponding window. No ID is repeated.}\label{tab:ids}
+\small
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+Start & ID & Line & End & Days & Two dips\\
+\midrule
+\readtable cert/return-map.tex
+\bottomrule
+\end{tabular}
+\end{center}
+For $817\le t\le862$, let $D_t$ be 18 times the number of TR8 positions reaching $t$ that carry neither mark, minus 13 times the number of AL positions reaching $t$. In the E documented primary case Table~\ref{tab:counts} gives
+\[
+      \min D_t=56\ \text{at }t=819,\qquad \sum_{t=817}^{862}D_t=5116.
+\]
+Thus every control above 816 can be matched to doubly unmarked mass with a date at least as large. Process these controls from longest to shortest. At each step the upper-tail inequality supplies the required mass after earlier assignments. Fill the residual table in the day-700 order of Lemma~\ref{lem:order}.
+
+To verify the construction, each removed edge has a doubly unmarked row that reaches every day reached by its control. Removing it preserves the minimum unmarked bound after crediting its own positive days. At a layer below or at the control date we remove equal amounts of active unmarked and high control mass. Above the control date, all high controls, if any, still fit on doubly unmarked active rows. Every late mark receives a control at or below 816. The full marked gains fit because of the zero-day capacities in \sect{sec:application}. The tail surplus cannot shrink under R, a stricter dip rule or the stated completions. The five flexible TR8 positions had no active days after 816 at the original minimum and hence remove no such supply when marked. This also verifies the simultaneous construction in Table~\ref{tab:sharp}.
+
+For stream 8139 at tolerance 0.20 day, with the abscissa $z$ measured in billionths of a native unit, valid TR8 and AL calibrations are respectively
+\[
+  t=\frac{47z+4872937973}{9430254920},\qquad
+  t=\frac{2303z+203618242599}{462040023805}.
+\]
+
+\subpage{When each new mark becomes possible}
+Table~\ref{tab:entry} lists the first 13 additional entries among 120 complete histories. Nine already pass at zero. For the remaining 111, put $l=\min(a,d,e)$ and $b_0=\min(b,c')$. The entry radius is $\max(a-l,b_0-l)/2$. Equality is excluded if $b_0-l\ge a-l$. The first 12 cover the free and fixed-$P$ boundaries. The fourteenth enters at 0.0277036535 (m497 at 700, closed). The larger radii in Table~\ref{tab:universal} require the full panel. The complete list is in \texttt{certificates/activation.csv}.
+\begin{center}
+\captionof{table}{Entry of a complete history. The four right-side witnesses for E free, E fixed, R free and R fixed use the first 7, 9, 11 and 12 rows respectively. At the boundary itself omit the final row of that prefix.}\label{tab:entry}
+\small
+\begin{tabular}{@{}rlrrrl@{}}
+\toprule
+No. & ID & Start & End & Radius & Boundary\\
+\midrule
+\readtable cert/activation-map.tex
+\bottomrule
+\end{tabular}
+\end{center}
+For the four binding rows Table~\ref{tab:edits} gives the five original scores and one admissible perturbation at one half-nanounit above the boundary. For any smaller positive excess use the same formula~\eqref{eq:perturb}. The entries are integers in a common scale, so the strict sign survives inspection.
+\begin{center}
+\captionof{table}{Five scores multiplied by $2\cdot10^9$. Order of the IDs is R free, E free, R fixed, E fixed.}\label{tab:edits}
+{\scriptsize\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+ID&Status&First&Second&Third&Fourth&Fifth\\
+\midrule
+\readtable cert/edits-map.tex
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\subpage{How to reconstruct the four assignments}\label{sec:compressed}
+Use the same dates as in Table~\ref{tab:counts}, moving the five control dates under E. For each test reserve the union of the original marked IDs and the indicated prefix of Table~\ref{tab:entry}. Reserve m297 only once even when marked twice. Every reserved row has 18 units. In Tables~\ref{tab:freeplan} and~\ref{tab:fixedplan}, $d(k)$ allocates $k$ units of that row to controls of effective date $700+d$. A reserved row omitted from its section uses $0(18)$. Unreserved rows do not use this default.
+
+Subtract the allocated units from 13 times the count at each control date. Subtract the reserved rows from the treated histogram. Match the remaining mass in increasing order of date on both sides, splitting mass at boundaries. Controls tied on date can be filled consecutively to 13 apiece, since scores depend only on dates. This rule gives one complete table valid at both starts for each test.
+\begin{center}
+\captionof{table}{Nondefault reserved rows with a freely chosen shared pairing.}\label{tab:freeplan}
+\small\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test & ID & Day offsets (units)\\
+\midrule
+\readtable cert/reserve-free.tex
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the failure at the boundary, evaluate the two layer bounds with the last added mark removed. For fixed E use $P-2V$ and for fixed R apply the no-loss exchange argument in \sect{sec:fixed}. The relevant negative margins are in Table~\ref{tab:eps}. The next mark and these assignments give the positive margins. Larger allowances need not spend the extra budget.
+
+\subpage{Assignments preserving the original denominators}
+\begin{center}
+\captionof{table}{Nondefault reserved rows with both baseline denominators held fixed. The same two assignments also attain the original marked optima before editing.}\label{tab:fixedplan}
+\small\renewcommand{\arraystretch}{1.01}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test & ID & Day offsets (units)\\
+\midrule
+\readtable cert/reserve-fixed.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Checksums for the arithmetic are the residual contributions to $P$ from the ordered, unreserved rows. In order $(700,816)$ these are $(4581,3138)$ for R free, $(3358,2632)$ for E free, $(3171,2325)$ for R fixed and $(2439,1601)$ for E fixed. In every case the residual rows contribute zero to $U$.
+
+The separate files \texttt{certificates/reserved.csv} and \texttt{certificates/half.csv} supply the uncompressed entries for each reserved row and the resulting totals. The reduction to the histogram and an ordered completion was checked by exact integer summation, independently of the algorithm that located the original sparse assignments.

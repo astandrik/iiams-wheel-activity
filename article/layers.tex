@@ -1,0 +1,79 @@
+\page{A common optimizer at fixed end dates}\label{sec:layers}
+We first fix every date and label. Treat a day as a layer indexed by an integer $t\in\{c+1,\ldots,H\}$. A unit of positive gain occurs exactly if $y_j<t\le x_i$. Write
+\[
+  M_t=\{i:r_i^c=1,\ x_i\ge t\},\quad
+  N_t=\{i:r_i^c=0,\ x_i\ge t\},\quad
+  L_t=\{j:y_j<t\}.
+\]
+The dependence on $c$ in the first two sets is implicit. Denote their masses by $m_t,n_t,\ell_t$, respectively. For real dates take a common refinement by all dates and starts. Weight each open cell by its length. There is no contribution from isolated endpoints.
+
+\begin{lemma}[Two opposite layer bounds]\label{lem:order}
+For one window, one table attains both
+\begin{equation}\label{eq:bounds}
+ U_c^*=\sum_{t>c}\min(m_t,\ell_t),\qquad
+ V_{c*}=\sum_{t>c}(n_t+\ell_t-1)_+ .
+\end{equation}
+These are the maximum of $U_c$ and the minimum of $V_c$. The largest share equals $U_c^*/(U_c^*+V_{c*})$. If marks stay fixed as $c$ varies, the same table works for all windows.
+\end{lemma}
+\begin{proof}
+The two summands are the upper and lower Fr\'echet bounds on the masses in $M_t\times L_t$ and $N_t\times L_t$. Put marked rows first in decreasing order of $x$, then the remaining rows in increasing order of $x$. Put controls in increasing order of $y$. On each side partition $[0,1]$ consecutively according to the masses. Assign to $(i,j)$ the length of overlap of the two intervals. In this construction $M_t$ and $L_t$ are initial segments, whereas $N_t$ is a final segment. Their intersections attain both bounds for all layers. The share follows by monotonicity in $U_c$ and $-V_c$.
+\end{proof}
+
+This is an application of the classical Monge transportation rule~\cite{bein} and quantile bounds~\cite{fan,xu}. Its useful feature is that both signed components are optimized by the same order. If every edge is allowed, the order is independent of the target share. With forbidden pairs this argument can fail.
+
+\subpage{Which separate optima can coexist?}\label{sec:graph}
+Now allow the marks to change with the window. For common maximization of $F_c^{q_c}$ with $0<q_c<1$, equality in \emph{every} layer bound in~\eqref{eq:bounds} is necessary and sufficient. Every slack has a strictly positive cost. For ratio maxima strictly between zero and one, the same statement follows by choosing $q_c$ equal to each optimal ratio.
+
+For each layer, set $M=M_t$, $N=N_t$, $L=L_t$ and abbreviate their masses by $m',n',\ell$. Table~\ref{tab:rect} gives the equality conditions. At equality of two margins both rules apply. Each rule follows by subtracting the indicated mass from the corresponding margin. For example, $\pi(N,L)=n'+\ell-1+\pi(N^c,L^c)$.
+\begin{center}
+\captionof{table}{Rectangles that must carry zero mass to attain the two layer bounds. Complements refer to the relevant arm.}\label{tab:rect}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Marked condition & Forbidden & Unmarked condition & Forbidden\\
+\midrule
+$m'\le\ell$ & $M\times L^c$ & $n'\le1-\ell$ & $N\times L$\\
+$m'\ge\ell$ & $M^c\times L$ & $n'\ge1-\ell$ & $N^c\times L^c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ordering controls by date, each row loses prefixes or suffixes, leaving a single interval of column indices $[l_i,u_i]$, possibly empty. Sweep all windows to intersect these restrictions. Tied control dates must remain together at each layer. The interval ends are actual column indices, after discarding gaps between dates.
+
+\begin{theorem}[Joint saturation]\label{thm:joint}
+Fix both date vectors, margins and the common control order. Use windows ending at $H$, each with a fixed mask. For signed maxima with $0<q_c<1$, apply all four rules to the positive-length layers. An empty neighborhood makes simultaneous saturation impossible. Otherwise, after ordering rows lexicographically by $(l_i,u_i)$, both ends are nondecreasing. Let $R_i$ and $S_j$ be cumulative masses in this row order and in control date order, with $R_0=S_0=0$. There is a common optimizer exactly when
+\begin{equation}\label{eq:prefix}
+ S_{l_i-1}\le R_{i-1}\quad\text{and}\quad R_i\le S_{u_i}
+ \qquad\text{for every }i.
+\end{equation}
+When the inequalities hold, interval overlaps in the two orders give the table.
+\end{theorem}
+
+\subpage{Proof of the joint test and its boundary}
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+At layer $t$ in a particular window, assign priority $+1$ to $M_t$, $-1$ to $N_t$ and zero to inactive rows. The low prefix $L_t$ is filled from higher to lower priority. In particular a row forbidden there has lower priority than a row still allowed there. Within each layer a lower-priority row cannot be allowed inside while a higher-priority row is allowed outside. Both statements follow by considering the two cumulative groups $M_t$ and $N_t^c$ in Table~\ref{tab:rect}.
+
+Suppose $l_k<l_i\le u_i<u_k$. The lower bound on row $i$ was imposed by a layer $t$ of a window $c$. That layer forbids $i$ in the prefix through $l_i-1$, where $k$ still has an allowed edge. Thus $i$ has lower priority than $k$ in that window. Another layer $s$ forces $i$ inside the prefix through $u_i$, which $k$ can escape. In fact $s>t$ because the low prefix has grown strictly. At least one of the two rows is active at $s$, or this second rule could not distinguish them.
+
+The second rule might come from another window. But $s$ also belongs to the first window, which has the same end. There the original strict comparison persists. As age increases, a priority can only change from its original sign to zero. A strict ordering can become a tie only if both rows are inactive. At $s$, row $i$ still has an edge inside the larger prefix and $k$ has one outside, contrary to the layer rules of the first window. This rules out strict containment at both ends and proves the monotonicity.
+
+Rows $i$ onward cannot use columns before $l_i$ and rows through $i$ cannot use columns beyond $u_i$. This proves necessity of~\eqref{eq:prefix}. Conversely each row's mass segment then lies within the available column segment. Every positive overlap is allowed.
+\end{proof}
+
+\topic{A boundary case}
+For shares assume positive denominators throughout. When the maximum share is zero, drop that window. At one, only $V_c=0$ is needed. In this case retain only the unmarked restrictions. Row neighborhoods are still intervals, but they need not have the ordering property. A general feasible flow suffices~\cite{gale,glover}. Equivalently, each consecutive block of columns must have capacity at least the mass of rows trapped wholly inside it, with no empty row. This follows from the weighted Hall condition by decomposing any union of neighborhoods into maximal consecutive blocks.
+
+\subpage{Why the distinction affects decisions}\label{sec:boundary}
+Take six equal rows and six equal columns with
+\[
+ x=(1,1,3,3,3,3),\quad y=(0,0,0,1,2,2),\quad (c_1,c_2)=(0,1).
+\]
+The first two rows are unmarked in the first window and all others marked. In the second, rows 1, 2 and 6 are marked. The first optimum is one, requiring the first two rows to use columns 4--6. In the second window these rows and row 6 must use columns 1--4. Hence the joint neighborhoods are $[4,4]$ twice, $[1,6]$ three times and $[1,4]$ once. Every initial and final block passes the trapped-mass test. Column 4 alone fails. Thus the boundary qualification is necessary.
+
+\topic{Meeting a target can be easier}
+Suppose $x=(3,3,3)$ and $y=(0,0,2)$, with starts 0 and 1 and equal weights. Give the rows marks $(1,1,0)$ and $(1,0,1)$. In either window the largest share assigns the last control to the sole unmarked row. That row differs across windows. Both upper endpoints cannot occur together, but the product of the margins gives $G_c=2/3$ in both. This example also explains the need for a decision procedure beyond testing simultaneous optimality.
+
+\topic{Relation to existing algorithms}
+Optimal transport can bound weighted moments of a joint distribution given its margins~\cite{fan,ober}. Our first step is of that type. Convex bipartite matching~\cite{glover}, flow feasibility~\cite{gale} and the ordered matching test for monotone graphs~\cite{dyer} supply established tools. Firpo and Ridder~\cite{firpo} distinguish pointwise and uniform sharpness for the distribution of treatment effects. Adler et al.~\cite{adler} study greedy sequences for general flows. The specific restriction that makes Theorem~\ref{thm:joint} work is persistence of the three-level ordering within a window. Arbitrary intersections of row intervals do not preserve ordered endpoints.
+
+\topic{Implementation}
+One can always test joint optimality by comparing the maximum of a sum of signed objectives with the sum of their separate maxima. Theorem~\ref{thm:joint} gives a shorter certificate. On a finite grid, impose the four rules directly, compress the resulting intervals to existing column positions, then check~\eqref{eq:prefix}. For an independent feasible-flow check, visit columns in chronological order and assign available mass to the row with the earliest upper bound first. If an allocation instead fills a row with a later deadline, exchange the same amount with the earlier row's scheduled later column. This preserves both intervals. Conversely, a capacity deficit in a single block certifies failure.

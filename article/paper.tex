@@ -1,0 +1,85 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[paperwidth=7.75in,paperheight=10.85in,textwidth=5.5in,top=.90in,bottom=.92in,headheight=16pt,headsep=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr,microtype}
+
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{152F42}
+\definecolor{sea}{HTML}{006864}
+\definecolor{slate}{HTML}{475E70}
+\definecolor{soft}{HTML}{EDF4F4}
+\newcommand{\worktitle}{Late-life days and returns to wheel activity in mice on time-restricted feeding}
+\newcommand{\rev}{C.1}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+ pdfauthor={Anton Standrik},pdftitle={\worktitle},pdfsubject={Sharp bounds with one end date per animal}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Late-life days and wheel activity in mice}
+\fancyhead[R]{\small\sffamily\color{slate}Preprint v1\enspace\textbullet\enspace 28 Dec 2026}
+\fancyfoot[C]{\small\sffamily\color{slate}\thepage}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.12em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\capnamefigure}{Figure}
+\newcommand{\capnametable}{Table}
+\newcommand{\captionof}[2]{\refstepcounter{#1}\par\nobreak\smallskip
+ {\raggedright\small\noindent{\sffamily\bfseries\color{sea}\csname capname#1\endcsname~\csname the#1\endcsname.}\enspace #2\par}\nobreak\smallskip}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{varygoals}{Corollary 5A (Window-specific targets)}
+\newtheorem*{dateorder}{Proposition 6A (The latest test suffices)}
+\newtheorem*{sizebound}{Theorem 7A (Exact sample-size criterion)}
+\newcommand{\topic}[1]{\par\medskip\noindent{\sffamily\bfseries\color{sea}#1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\page}[1]{\clearpage\section{#1}}
+\newcommand{\subpage}[1]{\clearpage\subsection{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\T}{\mathrm{TR8}}
+\newcommand{\AL}{\mathrm{AL}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\win}[1]{(#1,862]}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\half}{\tfrac12}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\newfig}[3]{\par\medskip{\centering\includegraphics[width=\linewidth]{figs/#1.pdf}\par}\captionof{figure}{#2}\label{#3}\par}
+\makeatletter\let\readtable\@@input\makeatother
+\begin{document}
+\noindent{\small\sffamily\bfseries\color{sea}BIOSTATISTICS\enspace / \enspace PARTIAL IDENTIFICATION}\par\vspace{10pt}
+{\raggedright\fontsize{17.7}{21}\selectfont\bfseries\color{ink}
+Late-life days and returns to wheel activity\\
+in mice on time-restricted feeding\par}
+\vspace{6pt}
+\noindent{\large\sffamily\color{sea}Sharp bounds with one end date per animal\par}
+\vspace{12pt}
+\noindent\textbf{Anton Standrik}\hspace{9pt}
+\href{https://orcid.org/0009-0004-3091-4951}{\small ORCID 0009-0004-3091-4951}\par
+\begin{abstract}
+\noindent In a retrospective analysis of the Iiams feeding study, we ask how much of the positive difference in late-life days can fall on mice with a documented five-score return to wheel activity. Of 78 male treated positions, four qualify before the first window and five before the second. Even extending any nine named control dates cannot put half on the documented returners in both windows. We then obtain sharp maxima over all pairings to 108 controls. With named dates fixed, the shares are 23.88\% and 29.49\%. Allowing extensions raises them to 33.83\% and 38.29\%. One table attains both maxima within each date convention. Among eight specified scenarios a majority requires both extended dates and completion of missing scores. With recorded dates, edits that must work across all original optimal pairings require about fifteen times the radius needed for a favorable one. We derive a common optimality test and study a generalization with variable control dates. For fixed marks and equal control weights, a single window admits an assignment algorithm but two windows can encode an NP-complete decision as the sample grows. For two starts and increasing marks, we characterize the sample sizes at which an example can force every control date into the interior. None of these bounds identifies a biological mechanism.
+\end{abstract}
+\newfig{overview}{Upper shares of gross positive days after day 700 or 816 through 862. The reference is half. The observed counts are 4 of 67 and 5 of 53 complete TR8 histories. All 78 TR8 and 108 AL positions retain their weights. In all four maximizing examples the unlinked controls end at 862. The unlinked TR8 record can end as early as day 1 and may be extended for completion. Each row has its own shared witness.}{fig:overview}
+\smallskip\noindent{\footnotesize\sffamily\color{slate}AI Track preprint. See Section~\ref{sec:checks} for contributions and AI use. Software \href{https://doi.org/10.5281/zenodo.25713658}{10.5281/zenodo.25713658}.}
+\input{question}
+\input{empirical}
+\input{choice}
+\input{identities}
+\input{map}
+\input{layers}
+\input{algorithms}
+\input{selection}
+\input{order}
+\input{switching}
+\input{capacity}
+\input{worked}
+\input{limits}
+\input{discussion}
+\input{appendix}
+\input{audit}
+\input{points}
+\input{references}
+\end{document}

@@ -1,0 +1,22 @@
+\subpage{What if the wrong records were flagged?}\label{sec:identities}
+
+The extended convention depends on a reconstruction of the survival plots. To check whether the identities matter for the half-share decision, keep the documented primary marks and let \emph{any} named records be extended. Permit at most $k$ named AL extensions and at most $D$ extra days in total on named TR8 records. Keep all dates integral and capped at 862. Both budgets are nonnegative integers. Unlinked positions keep their original ranges. A witness must have positive totals at both starts. No extension changes a mark.
+
+\topic{Exact boundary for this panel}
+Half is attainable in both windows by one plan exactly when
+\[
+             k\ge11\qquad\text{or}\qquad k=10\ \text{and}\ D\ge7 .
+\]
+This also holds for strict majorities. For existence replace $k$ by $\min(k,11)$ since the eleven-control witness below works for all larger budgets. For $k\le11$, $Z_c$ on the 1,404-unit scale is at least $35276-11\cdot13\cdot162$ or $13002-11\cdot13\cdot46$, respectively. Both are positive. Without the reduction, extending all controls to 862 could make the shares undefined.
+
+\topic{Why nine cannot work}
+Add the scaled scores $F_{700}=U_{700}-V_{700}$ and $F_{816}=U_{816}-V_{816}$. The marks are disjoint. On an early returner the signed gain in this sum is $g_{700}-g_{816}$, which stops growing at 816. On a late returner its negative is constant because the original dates already exceed 816. On the remaining rows both signs are negative. For any fixed pairing and control dates, an upper bound on the sum therefore uses the original TR8 dates raised to at least 816 on early returners only, with the unlinked TR8 record at 1.
+
+Let $B_t$ be 13 times the number of AL records reaching $t$ at recorded dates with unlinked AL dates set to 862. At most $B_t+13k$ control units can reach $t$ after any permitted change. If $n_t$ is the unmarked TR8 mass reaching $t$ in the window in question, then $V_c\ge\sum_{t>c}(n_t-B_t-13k)_+$. Bounding $U_c$ by the full marked days gives, at $k=9$,
+\[
+       F_{700}+F_{816}\le (9414-9933)+(3834-3786)=-471.
+\]
+At $k=10$ the early $V$ is at least 8,540 even at the original TR8 dates, so $F_{700}\le8424+18D-8540$. Six extra days fail.
+
+\topic{Witnesses}
+Extend the ten earliest named controls to the cap and m415 from 769 to 776. The supplied plan gives $(U,V)=(8550,8540)$ and $(3756,3266)$. Extending eleven earliest controls and no named treated row gives $(8424,7456)$ and $(3776,2827)$. Both plans are in \texttt{certificates/identities.json}. Neither describes observed survival.

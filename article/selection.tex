@@ -1,0 +1,19 @@
+\subpage{The two costs use the same dates}\label{sec:selection}
+
+In the equal-arm, positive-edge setting of Theorem~\ref{thm:hard}, write $J$ for the controls paired to the $\ell$ marked rows of a favorable-endpoint permutation. Put $p=1-q$. The score at start $v$ in row units is
+\begin{align*}
+ D_v&=p\sum_{i:r_i=1}x_i-q\sum_{i:r_i=0}x_i+
+ q\sum_j\max(v,b_j)-\sum_{j\in J}C_{vj},\\
+ C_{vj}&=p\max(v,a_j)+q\max(v,b_j).
+\end{align*}
+Indeed, moving the selected partners to their lower endpoints contributes the first term in $C_{vj}$, while taking them out of the unmarked group costs the second. Any selection of the right cardinality can be realized. Thus the two tests are two linked upper bounds on item costs.
+
+\topic{The opposing coefficients have a precedent}
+Ehrgott~\cite[Theorem 9.37, proof part 1]{ehrgott}, crediting Serafini~\cite{serafini}, uses costs of the form $(M+c_i,M-c_i)$ and $(M,M)$ to force an equal-cardinality partition. For an item in our construction, before the strict perturbation, the two costs are exactly
+\[
+                C_{0i}=c-pB-qt_i,\qquad C_{ci}=c+qt_i .
+\]
+With dummies excluded and cardinality fixed, the constants cancel. What remains is the same pair of opposing coefficients. The additional restriction is their realization by interval endpoints under nested time windows, while allowing \emph{any} fractional table. The classical reduction alone does not impose that restriction. The selection literature also distinguishes ordinary min--max costs from min--max regret~\cite{kasperski,averbakh}. Here each score is compared to a fixed target.
+
+\topic{A pseudopolynomial check on the restricted case}
+With integer dates and fixed rational $q=a/d$, scale both costs by $d$. For each item processed, each selected count up to $\ell$ and each first-cost sum up to $NdH$, retain the smallest second sum achieved. Initialize the empty selection at zero and all other states at infinity. At each item take the better of skipping it and adding it to a state with one fewer selection and the appropriate smaller first sum. At the end compare both sums with their respective budgets, using strict or weak comparisons as required. This is pseudopolynomial in this restricted setting. In particular, the hardness proof gives no evidence that the actual fixed mouse panel is computationally intractable.

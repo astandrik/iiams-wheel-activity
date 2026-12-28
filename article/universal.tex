@@ -1,0 +1,73 @@
+\subpage{From one original optimum to all of them}\label{sec:universal}
+
+Let $\mathcal O$ consist of the original optima in \sect{sec:choice}, including all admissible dates. For $o\in\mathcal O$, define $r(o)$ as the infimum radius at which a favorable edit of complete fives can make both shares at least half, with $o$ held fixed. The boundary itself may or may not pass. We ask about the smallest and largest such thresholds. All gains here use the scale of 1,404 units.
+
+\topic{A common set of possible marks}
+Each complete five can independently attain its most favorable mark at a given radius by~\eqref{eq:perturb}. The two starts use disjoint scores. Denote this maximal indicator by $z_i^c(\epsilon)$. For any fixed comparison $o$, changing a mark leaves $P_c$ unchanged and can only add a nonnegative gain when the mark changes from zero to one. The same edit thus works for all original optima at which \emph{any} edit can work. We never ask that \emph{every} edit succeeds.
+
+\topic{Why the dates can be fixed for this calculation}
+For each window the optimal numerator and the minimum unmarked term are strictly positive and jointly attainable. Equality of the share to its maximum forces equality of both terms, so each $P_c$ is fixed on $\mathcal O$. At 816 the two target totals are equal to the lower bounds on $Z_{816}$, namely 13,002 and 10,012. Since $P_{816}\ge Z_{816}$, every control allowed to reach 862 from a lower date must reach 862. This includes all unlinked controls.
+
+In either date model all movable treated rows lack both complete fives. They remain unmarked under every allowed edit. Lower them to their original minima. This cannot change the old marked sums, and cannot lower the unmarked sums below the attained minima. Thus it leaves the total gain in each window unchanged. It also leaves the edited numerator unchanged for every radius. Conversely any simultaneous optimum at these canonical dates is admissible. We can therefore work on just the face of optimal pairings at those dates.
+
+\topic{A best choice and two particular choices}
+For some original optimum to pass, the fixed-$P$ lower bounds in Table~\ref{tab:eps} apply. The two fixed-$P$ witnesses are themselves original optima when edits are removed. Thus the bounds are exact, with the same open ends. On the specific primary plans in \texttt{results/faces.json}, accumulate the row gains in order of mark entry. The joint thresholds are 0.089310100 (R) and 0.064436906 (E), both attained.
+
+\subpage{A certificate for the least favorable pairing}\label{sec:allprices}
+By Theorem~\ref{thm:joint} the optimal face has the original margins with certain edges forbidden. At each start minimize the edited marked total over this face,
+\[
+    B_c(\epsilon)=\min_\pi \sum_{ij}\pi_{ij} z_i^c(\epsilon)g_c(x_i,y_j),
+\]
+using row masses 18 and column masses 13. An edit works for all original optima exactly when $2B_c(\epsilon)\ge P_c$ at both starts. A single failing table in either window suffices to disprove the universal statement. We need no common minimizer. Both functions are nondecreasing, so it suffices to compare the last failing and first successful sets of marks.
+
+\begin{center}
+\captionof{table}{Thresholds for success at every original optimum. The two right columns give $2B_c-P_c$ excluding and including the pivot. A closed entry includes the pivot at equality.}\label{tab:universal}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrllrr@{}}
+\toprule
+ & Start & Radius & Pivot & Boundary & Out & In\\
+\midrule
+R & 700 & 0.324428684  & m271 & closed & $-1580$ & 1404\\
+R & 816 & 0.260556442  & m347 & closed & $-442$  & 864\\
+E & 700 & 0.1500501475 & m325 & open   & $-2207$ & 203\\
+E & 816 & 0.260556442  & m347 & closed & $-340$  & 356\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each entry on each side we supply a plan with the stated value and prices $a_i,b_j$ such that on every permitted edge
+\[
+ a_i+b_j\le z_i^c(\epsilon)g_c(x_i,y_j),\qquad
+ 18\sum_i a_i+13\sum_j b_j=B_c(\epsilon).
+\]
+Summing after multiplication by the coupling proves the lower bound even for fractional pairings. The plan proves equality. In \texttt{certificates/universal.json} equal control dates are grouped. Their prices repeat across controls, and their mass can be split back at the same date. The \texttt{before} and \texttt{after} fields correspond to the Out and In columns.
+
+An independent check prices every edge. At each baseline layer use the smaller of the two marginal upper bounds for the marked gain and the larger lower bound for the unmarked gain in~\eqref{eq:bounds}. Split ties equally. Twice their signed difference, summed over both windows and layers, gives row and column prices dominating twice the baseline signed edge scores. The edgewise slack $s_{ij}\ge0$ has zero sum against every original optimum. The same edited prices satisfy $a_i+b_j\le z_i^c g_c+K s_{ij}$ on \emph{all} edges, with $K=4$ at 700 and $K=1$ at 816. This gives the same bound without using a computed edge mask.
+
+\subpage{One edit, different worst pairings}\label{sec:diffplans}
+The radius that works for both starts equals the larger of the two per-cut boundaries in Table~\ref{tab:universal}. A tie would require respecting both boundary conventions. Here the binding radius is attained under each date model. At this radius apply the single favorable edit defined by~\eqref{eq:perturb} to every eligible complete five. The original optimum may be chosen \emph{after} that edit.
+
+\begin{center}
+\captionof{table}{Worst marked totals after editing at the joint radius. The final column minimizes the sum on a common original optimum. The preceding minima are taken separately.}\label{tab:separate}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Joint radius & $\min U_{700}$ & $\min U_{816}$ & $\min(U_{700}+U_{816})$\\
+\midrule
+R & 0.324428684 & 18,340 & 6,987 & 26,313\\
+E & 0.260556442 & 12,555 & 5,184 & 19,950\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, in E every original optimum now has an edited share of at least $12555/24899$ at 700 and at least $5184/10012$ at 816. Both exceed half. Each lower bound is attained. Could both be attained on the same table?
+
+If a common minimizer existed, the last column of Table~\ref{tab:separate} would be the sum of the two preceding entries. Conversely, if equality held, any minimizer of the sum would have to minimize both terms. Instead we obtain
+\[
+  26313-(18340+6987)=986,\qquad
+  19950-(12555+5184)=2211.
+\]
+Thus in both date models \emph{no} original optimum gives the two worst numerators at once. The sum here tests compatibility only. The windows overlap, so it does not count distinct days.
+
+The six certificates in \texttt{certificates/joint.json} use the same checks as \sect{sec:allprices}, with the sum of the two edited edge costs for the last column. The full-edge check uses $K=4$ for that column. Table~\ref{tab:separate} uses the maximal masks at the stated radii. The individual lower bounds need not apply to a different choice of edits at those radii.
+
+The discrepancy is compatible with a single edit working everywhere. To rule out the guarantee, the adversary would need only one original optimum on which one window fails. To establish the guarantee it suffices to rule out each such failure.

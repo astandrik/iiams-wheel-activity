@@ -1,0 +1,75 @@
+\page{What the records force and what they leave open}\label{sec:main}
+The primary question is whether documented returns can carry half the positive days. For the four TR8 records qualifying at 700 the capped days are 129, 162, 69 and 108. At 816 the five values are 46, 46, 44, 31 and 46. Thus on the 1,404-unit scale their contributions cannot exceed $18\cdot468=8{,}424$ and $18\cdot213=3{,}834$. Under the broadest dates the respective floors for $Z_c$ are 24,746 and 10,012 units. Even these separate bounds rule out half. In absolute units the marked capacity is at most 6.00 and 2.73 weighted days, respectively (rounded). At the sharp shares the gross totals are 25.13 and 9.26 weighted days under recorded dates, or 17.73 and 7.13 with extensions.
+
+\topic{Sharp values}
+That shortcut loses information. For primary documented returns with extended dates, the first denominator is 24,899. This is 153 units above the minimum net contrast. In the witness using the earliest unmarked TR8 dates, all 153 are opposite differences. Other optimal histories need fewer (\sect{sec:loss}). The share is $8424/24899$, below the separate bound $8424/24746$. The calculation in \sect{sec:application} proves the upper limits. A single end-date vector and one table witness both maxima in each row of Table~\ref{tab:sharp}.
+
+\begin{center}
+\captionof{table}{Sharp maximum of $G_c$ in percent. R fixes named dates, E permits extensions. D counts documented returns only. C permits completion of eligible blanks. Values are rounded to the nearest 0.01 percentage point.}\label{tab:sharp}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Dates & Marks & Required dip & Start 700 & Start 816\\
+\midrule
+R & D & At least one & 23.88 & 29.49\\
+E & D & At least one & 33.83 & 38.29\\
+R & C & At least one & 30.40 & 33.71\\
+E & C & At least one & \textbf{58.45} & \textbf{56.35}\\
+\midrule
+R & D & Both & 9.03 & 4.29\\
+E & D & Both & 12.87 & 5.57\\
+R & C & Both & 16.68 & 10.02\\
+E & C & Both & 45.44 & 33.20\\
+\bottomrule
+\end{tabular}
+\end{center}
+Completion means that eligible missing scores may take any finite values. A full period must fit within the proposed history. The two sets of five scores do not overlap. Among these eight cases only the primary rule with extended dates and completed scores allows a majority. The rise from R to E for documented returns comes entirely from extending the five additional AL dates. The flexible TR8 positions remain unmarked at their earliest dates. A majority is never forced. For example, pairing marked rows to controls with end dates at the cap can remove all marked advantages.
+
+\subpage{How far would the dates have to move?}\label{sec:delta}
+Allow \emph{at most} $k$ distinct TR8 positions with a completed, undocumented mark carrying a strictly positive weighted gain in the marked window. Count their union across the two windows and charge each position only once. For each flagged name, the potential delay $\Delta$ is measured from its own registry date. It applies to both arms unless indicated. An unlinked position has no registry date, so does not spend this delay budget.
+
+\begin{center}
+\captionof{table}{First feasible delay in days for $G_c\ge1/2$, using the primary dip rule. The last column enforces one set of histories and one pairing. In the last two rows AL extensions are uncapped apart from the study horizon.}\label{tab:delay}
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Where the limit applies & Budget $k$ & 700 & 816 & Both\\
+\midrule
+Both arms & 0--2 & \multicolumn{3}{c}{Infeasible}\\
+Both arms & 3 & 720 & 773 & 773\\
+Both arms & 4 & 633 & 665 & 665\\
+Both arms & 5 & 622 & 665 & 665\\
+TR8 only & 3 & 420 & 458 & 458\\
+TR8 only, unlinked TR8 inactive$^{*}$ & 3 & 618 & 656 & 656\\
+\bottomrule
+\end{tabular}\par
+\smallskip{\footnotesize $^{*}$This position supplies no window days. Its end is at most 700.}
+\end{center}
+
+At $k=3$, the best first-window value of $F_{700}$ moves from $-13$ to zero as $\Delta$ goes from 719 to 720, then to $+13$ at 721. The second-window maximum moves from $-3$ at 772 to $+10$ at 773. All scores here are multiplied by 1,404. The earlier equality and a strict majority are different decisions.
+
+A simultaneous witness at 773 assigns returns and dates of 862 to m327, m401 and m485. The AL end of m289 shifts from 79 to 852. The weighted marked and unmarked totals are $(17172,16605)$ and $(6318,6308)$. The later margin is only ten units. This is a deliberately extreme hypothetical history. The 773 days measure how far a date would have to move in this model. They say nothing about the number of days an animal actually gained.
+
+The first feasible joint delay equals the larger individual minimum in each tested case in Table~\ref{tab:delay}. That conclusion requires the joint witnesses. Simple addition of two separately optimized tables would not establish it.
+
+\subpage{Sensitivity to the meaning of a return}\label{sec:errors}
+A different question arises if a complete history has been misclassified. Keep dates in the chosen model and allow up to $k'$ TR8 mice to have complete, previously unmarked histories reclassified as returns. A single reclassification can affect either or both windows. The adversarial calculation does not assign a probability to these errors.
+
+Thirty-nine originally unmarked TR8 animals have complete scores in both sets of five and end dates at least 862. Choosing any $k'$ of these, up to the first crossings in Figure~\ref{fig:sens}, is most favorable at every day. Each reclassified animal adds the greatest possible marked mass at that day and removes the same unmarked mass. The upper bounds in \sect{sec:layers} therefore apply simultaneously at every layer. A common pairing still has to exist.
+
+\newfig{sensitivity}{Separate maxima at integer budgets. Each relabelled mouse counts once across the two starts. The joint threshold is four relabelled mice in panel a and two in panel b. At four in panel b the displayed maxima need different pairings at the stated dates.}{fig:sens}
+
+Under recorded dates, relabelling three mice gives limits of 48.57\% and 48.59\%. Four suffice for a strict majority in both windows on the same table. With extensions, one relabelled mouse gives 44.94\% and 46.56\%, whereas two suffice together. This distinction matters. Robustness to filling empty cells does not imply robustness to the interpretation of scores that are present.
+
+Exact numerators and denominators for the reclassification plot are given in \sect{sec:points}. For a concrete conflict, fix the maximizing dates for documented returns with extensions. Change the labels of four such long records in both windows. To realize both separate maxima, 36 treated rows would have to use a block of 49 controls. Their mass is $36\cdot18=648$, exceeding $49\cdot13=637$. The deficit gives a checkable reason for keeping the two concepts of optimality separate.
+
+\subpage{How close are the scores to a change of decision?}\label{sec:radius}
+Allow each recorded score in a complete five to move by at most $\epsilon$ in either direction. These perturbations may differ by score. Keep the calendar and the set of complete rows fixed. The largest possible reference shared by the first and last two values is $t=\min(a,d,e)+\epsilon$. A return is possible exactly when
+\begin{equation}\label{eq:perturb}
+      a-\epsilon\le t,\qquad \min(b,c')-\epsilon<t.
+\end{equation}
+Necessity follows from the allowed ranges. For sufficiency choose $t$ for the first score, the two lower ends for the middle scores and the two upper ends for the last scores. No separate reference is chosen for each inequality. The two histories can be perturbed independently because their cells are disjoint.
+
+\newfig{levels}{The two histories that enter immediately above the respective decision boundaries. The examples use $\epsilon=0.0210521765$ for m335 and $0.013056808$ for m367. In both examples the new reference equals the smaller adjusted final score. Only the published scores are observations.}{fig:levels}
+
+Under recorded dates, half is possible in both windows exactly for $\epsilon>0.020654663$. With extended dates the condition is $\epsilon>0.012959602$. At equality the binding window still fails, by 363 and 220 units respectively. The strict sign in~\eqref{eq:perturb} matters. The two boundaries are determined by m335 and m367 (Figure~\ref{fig:levels}), each through a difference between the third and fourth scores. We give the certificates in \sect{sec:proofdata}.
+
+These units belong to the standardized archive. They do not measure the instrument's precision. A common strictly increasing transformation would preserve the recorded ordering. Here the distortions vary independently and were chosen to favor a particular answer.

@@ -1,0 +1,24 @@
+\subpage{A tractable order of treated dates}\label{sec:easyorder}
+Theorem~\ref{thm:hard} uses only two distinct treated end dates. Could the same hardness argument dispense with that difference? The following result shows that with a single treated date the latest window suffices. More generally, the order of the two groups matters.
+
+\begin{dateorder}
+Suppose the marks are fixed and $x_i\le x_{i'}$ for every marked $i$ and unmarked $i'$. If the targets $q_c$ do not decrease as the start increases, simultaneous feasibility is equivalent to feasibility at the latest start. This holds for either weak or strict tests with positive denominators throughout. With equal control masses the single assignment of Proposition~\ref{prop:matching} suffices, even for control intervals strictly nested by containment.
+\end{dateorder}
+\begin{proof}
+Fix dates passing the latest test, and use the common ordered coupling of Lemma~\ref{lem:order}. For $c<d$, the fraction of a positive gain retained is
+\[
+  \rho(x,y)=\frac{g_d(x,y)}{g_c(x,y)}
+    =\min\left\{1,\frac{(x-d)_+}{x-\max(c,y)}\right\},
+      \qquad g_c(x,y)>0 .
+\]
+It is nondecreasing in both coordinates on the positive-gain domain. If $y<d<x$, the uncapped fraction is $1-(d-\max(c,y))/(x-\max(c,y))$. For $y\ge d$ the capped ratio $\rho$ is one. For $x\le d$ it is zero. For two ordered pairs one may increase $x$ first and then $y$ to stay within the domain.
+
+Every marked edge in this table has a control date at most that on every unmarked edge. By hypothesis its treated date is also no larger. Consequently for each marked edge $e$ and unmarked edge $f$,
+\[
+                  g_d(e)g_c(f)\le g_c(e)g_d(f).
+\]
+An edge with zero earlier gain remains zero. Multiply by $\pi_e\pi_f$ and sum to get $U_dV_c\le U_cV_d$. Thus $G_c\ge G_d$ on this one table. It passes all the earlier tests. The converse is immediate.
+\end{proof}
+The inequality also follows from likelihood-ratio ordering~\cite[Theorem 2.1 and Lemma 2.5]{duembgen}. Sum the weighted indicators of $(y,x]$ separately by mark. For $s<t$, each marked interval $I$ and unmarked interval $J$ satisfy $\ind_I(t)\ind_J(s)\le\ind_I(s)\ind_J(t)$. Sum, normalize when possible and compare the tails conditional on exceeding $c$. The step specific to this problem is sorting the latest witness to obtain this order.
+
+The construction in Theorem~\ref{thm:hard} puts the marked date strictly \emph{above} the unmarked date. It is therefore minimal in the number of distinct treated dates for such hardness with uniform control masses, subject to the usual separation of P and NP. No claim is made for every instance in the reverse order.

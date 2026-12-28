@@ -1,0 +1,22 @@
+{
+  "feeder_record_processed.csv": [
+    63305278,
+    4286265,
+    "ca2ddd7b477ce4fd187728f269b7d1c9c09c36177d65e6445e1e674ab84f19d7"
+  ],
+  "healthspan_index.csv": [
+    63305287,
+    3450561,
+    "f5d8aaa7fe96f820de0fec7ed80a009ac31bfde37e0ab8260a8b1c8439d40749"
+  ],
+  "Iiams_2026_public_code.Rmd": [
+    63305293,
+    83779,
+    "6b76007cc30e09453d087e953cc621aec28d09dcfdb627c8729502a33589391f"
+  ],
+  "mouse_data.csv": [
+    63305308,
+    41219,
+    "a8189a544d928d8e080210c90f5839c33b8965c7749dac3d27e50f34254e2fb7"
+  ]
+}

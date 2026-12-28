@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this software version for computations and the accompanying article for scientific results."
+type: software
+title: "Joint bounds for late-life days and returns to wheel activity in mice"
+authors:
+  - family-names: Standrik
+    given-names: Anton
+    orcid: "https://orcid.org/0009-0004-3091-4951"
+version: "1.0.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/astandrik/iiams-wheel-activity"
+license: MIT
+keywords:
+  - partial identification
+  - optimal transport
+  - lifespan
+  - matching bounds
+  - sensitivity analysis
+  - Lean
+doi: "10.5281/zenodo.25713658"
