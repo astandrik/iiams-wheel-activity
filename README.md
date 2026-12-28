@@ -2,7 +2,7 @@
 
 Research software for Anton Standrik, *Late-life days and returns to wheel activity in mice on time-restricted feeding*.
 
-[Preprint source](article/paper.tex) · [Software v1.0.0](https://doi.org/10.5281/zenodo.25713658) · [Reproduction](REPRODUCE.md) · [Attribution and AI disclosure](NOTICE.md)
+[Preprint on alphaXiv](https://www.alphaxiv.org/abs/2612.iiams-wheel-activity) · [Article DOI](https://doi.org/10.83249/2dve-6p73) · [Software v1.0.0](https://doi.org/10.5281/zenodo.25713658) · [Reproduction](REPRODUCE.md) · [Attribution and AI disclosure](NOTICE.md)
 
 How much of the positive difference in late-life days could come from mice whose wheel activity fell and then returned to their personal reference? The two feeding groups have different sizes. A mouse has one history and one end date, even when its weight is divided among comparison partners. This repository computes sharp bounds using the same comparison across two age windows.
 

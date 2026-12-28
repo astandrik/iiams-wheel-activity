@@ -18,3 +18,13 @@ keywords:
   - sensitivity analysis
   - Lean
 doi: "10.5281/zenodo.25713658"
+references:
+  - type: article
+    title: "Late-life days and returns to wheel activity in mice on time-restricted feeding"
+    authors:
+      - family-names: Standrik
+        given-names: Anton
+        orcid: "https://orcid.org/0009-0004-3091-4951"
+    year: 2026
+    doi: "10.83249/2dve-6p73"
+    url: "https://www.alphaxiv.org/abs/2612.iiams-wheel-activity"
